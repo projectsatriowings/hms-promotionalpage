@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -9,14 +9,10 @@ import {
   ArrowRight,
   BadgeCheck,
   BedDouble,
-  Bell,
-  Building2,
   CalendarCheck,
   Check,
   ClipboardCheck,
   ClipboardList,
-  Database,
-  FileCheck,
   FlaskConical,
   HeartPulse,
   Hospital,
@@ -27,19 +23,33 @@ import {
   Network,
   Pill,
   Receipt,
-  Rocket,
   ScanLine,
   ScrollText,
   ShieldCheck,
   Stethoscope,
-  Upload,
   UserCheck,
-  Users,
   Wallet,
-  Workflow,
   type LucideIcon,
 } from 'lucide-react';
-import { EcgLine, IconTile, Reveal, SectionHead, Tilt } from '@/components/ui';
+import { EcgLine, IconTile, Reveal, SectionHead } from '@/components/ui';
+
+/** Arrow / Home / End navigation shared by the module and role tablists. */
+function handleTabKeyDown(
+  event: KeyboardEvent<HTMLDivElement>,
+  active: number,
+  count: number,
+  onChange: (index: number) => void,
+) {
+  let next: number | null = null;
+  if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (active + 1) % count;
+  else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (active - 1 + count) % count;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = count - 1;
+  if (next === null) return;
+  event.preventDefault();
+  onChange(next);
+  event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+}
 
 /* ===================================================================== */
 /*  About — enterprise positioning + the three portals                  */
@@ -119,50 +129,53 @@ export function About() {
           sub="An all-in-one Hospital Management Software designed to run an entire hospital, clinic, or multi-branch hospital group — so patient information flows smoothly without paper registers or repeated data entry."
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7 [perspective:1400px]">
+        {/* Three portals as editorial split rows — one record, read top to bottom */}
+        <div className="mt-16 border-t border-borderline">
           {portals.map((portal, index) => (
-            <Reveal key={portal.name} delay={index * 0.12} className="h-full">
-              <Tilt max={5} className="h-full">
-                <article className="card3d group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-7 sm:p-8">
-                  {/* Raised glass cap + ghost index */}
-                  <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ice to-transparent" />
+            <Reveal key={portal.name} delay={index * 0.08}>
+              <article className="group relative grid gap-7 border-b border-borderline py-10 transition-colors duration-500 hover:bg-white/70 sm:px-6 lg:grid-cols-[6.5rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:py-12 lg:px-8">
+                {/* Accent that wakes up on hover */}
+                <span
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-aqua via-hover to-primary transition-transform duration-500 group-hover:scale-y-100"
+                />
+
+                <div className="flex items-start gap-5 lg:flex-col lg:gap-6">
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute -right-1 top-3 select-none font-display text-[6.5rem] font-extrabold leading-none text-primary/[0.07]"
+                    className="select-none font-display text-5xl font-extrabold leading-none tracking-tight text-primary/15 transition-colors duration-500 group-hover:text-aqua lg:text-6xl"
                   >
                     0{index + 1}
                   </span>
-                  <div aria-hidden className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
+                  <IconTile icon={portal.icon} className="shrink-0" />
+                </div>
 
-                  <div className="relative">
-                    <IconTile icon={portal.icon} />
-                    <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.2em] text-hover">{portal.who}</p>
-                    <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-tight text-ink">
-                      {portal.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{portal.copy}</p>
-                  </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-hover">{portal.who}</p>
+                  <h3 className="mt-2.5 text-balance font-display text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-3xl">
+                    {portal.name}
+                  </h3>
+                  <p className="mt-4 max-w-md text-pretty leading-relaxed text-muted">{portal.copy}</p>
+                  <EcgLine className="mt-6 h-6 w-44 text-aqua/70" />
+                </div>
 
-                  <ul className="relative mt-6 space-y-3 border-t border-borderline pt-6">
-                    {portal.points.map((point) => (
-                      <li key={point} className="flex gap-2.5 text-sm leading-snug text-muted">
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-aqua to-primary text-white shadow-tile">
-                          <Check className="h-3 w-3" aria-hidden />
-                        </span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <EcgLine className="relative mt-7 h-6 w-full text-aqua/60" />
-                </article>
-              </Tilt>
+                <ul className="divide-y divide-borderline/80 lg:pt-1">
+                  {portal.points.map((point) => (
+                    <li key={point} className="flex items-start gap-3 py-3.5 text-sm leading-snug text-muted first:pt-0 last:pb-0">
+                      <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gradient-to-br from-aqua to-primary text-white shadow-tile">
+                        <Check className="h-3 w-3" aria-hidden />
+                      </span>
+                      <span className="font-medium text-ink/80">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={0.1}>
-          <div className="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-primary via-primary to-hover p-7 shadow-depth sm:p-9">
+          <div className="relative mt-12 overflow-hidden rounded-[1.75rem] bg-gradient-to-r from-primary via-primary to-hover p-7 shadow-depth sm:p-9">
             <div aria-hidden className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-aqua/30 blur-3xl" />
             <EcgLine className="pointer-events-none absolute inset-x-0 top-1/2 h-20 w-full -translate-y-1/2 text-mint/20" />
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center">
@@ -260,7 +273,7 @@ export function Journey() {
         <SectionHead
           dark
           eyebrow="End-to-end patient journey"
-          title="Follow one heartbeat, door to discharge"
+          title="Follow one patient, door to discharge"
           sub="Seven connected steps. The patient is registered once — every department after that works from the same live record."
         />
 
@@ -517,6 +530,7 @@ export function Modules() {
           <div
             role="tablist"
             aria-label="Module groups"
+            onKeyDown={(event) => handleTabKeyDown(event, active, moduleGroups.length, setActive)}
             className="-mx-5 flex gap-2.5 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8 lg:mx-0 lg:max-h-[46rem] lg:flex-col lg:overflow-y-auto lg:overflow-x-visible lg:rounded-[1.75rem] lg:border lg:border-borderline lg:bg-white/60 lg:p-3 lg:shadow-depth lg:backdrop-blur"
           >
             {moduleGroups.map((item, index) => {
@@ -530,6 +544,7 @@ export function Modules() {
                   id={`module-tab-${index}`}
                   aria-selected={selected}
                   aria-controls="module-panel"
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(index)}
                   className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:w-full lg:shrink ${
                     selected
@@ -611,21 +626,26 @@ export function Modules() {
                   <p className="relative mt-5 max-w-2xl text-pretty leading-relaxed text-muted">{group.copy}</p>
                   <EcgLine className="relative mt-6 h-7 w-full text-aqua/70" />
 
-                  <ul className="relative mt-7 grid gap-3 sm:grid-cols-2">
+                  <ul className="relative mt-3 grid border-t border-borderline sm:grid-cols-2 sm:gap-x-12">
                     {group.features.map((feature, index) => (
                       <motion.li
                         key={feature.name}
-                        initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, delay: 0.05 + index * 0.045, ease: [0.16, 1, 0.3, 1] }}
-                        className="group flex gap-3 rounded-2xl border border-borderline bg-gradient-to-b from-white to-ice/70 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.95),0_10px_22px_-16px_rgba(0,89,84,.5)] transition-transform duration-300 hover:-translate-y-1"
+                        className="flex gap-3.5 border-b border-borderline py-5"
                       >
                         <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-aqua to-primary text-white shadow-tile">
                           <Check className="h-3.5 w-3.5" aria-hidden />
                         </span>
-                        <span>
-                          <span className="block font-display text-sm font-bold leading-snug text-ink">{feature.name}</span>
-                          <span className="mt-1 block text-[13px] leading-relaxed text-muted">{feature.detail}</span>
+                        <span className="min-w-0">
+                          <span className="flex items-baseline gap-2.5">
+                            <span aria-hidden className="font-display text-[11px] font-extrabold tracking-widest text-hover/70">
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+                            <span className="font-display text-[15px] font-bold leading-snug text-ink">{feature.name}</span>
+                          </span>
+                          <span className="mt-1.5 block text-[13px] leading-relaxed text-muted">{feature.detail}</span>
                         </span>
                       </motion.li>
                     ))}
@@ -658,6 +678,7 @@ const roles: Role[] = [
     name: 'Receptionist',
     sees: 'Patient registration, appointments, queue check-in and the waiting room display controls.',
     tags: ['MRN registration', 'T-001 tokens', 'TV display'],
+    screen: { src: '/screens/03-appointments-schedules.png', alt: 'Atriowings HMS appointments and schedules — real product screen' },
   },
   {
     icon: Stethoscope,
@@ -678,6 +699,7 @@ const roles: Role[] = [
     name: 'Lab Technician & Radiographer',
     sees: 'Incoming test and scan orders, sample collection, result entry, report verification and printable diagnostic reports.',
     tags: ['Worklists', 'Critical values', 'A4 reports'],
+    screen: { src: '/screens/04-clinical-laboratory.png', alt: 'Atriowings HMS clinical laboratory — real product screen' },
   },
   {
     icon: Pill,
@@ -691,6 +713,7 @@ const roles: Role[] = [
     name: 'Billing Clerk',
     sees: 'Pending charges, invoices, discounts, advance deposits, payments, receipts and insurance claims.',
     tags: ['Single invoice', 'UPI & split pay', 'Claims'],
+    screen: { src: '/screens/08-revenue-billing.png', alt: 'Atriowings HMS revenue and billing — real product screen' },
   },
   {
     icon: LayoutDashboard,
@@ -708,6 +731,10 @@ const roles: Role[] = [
 ];
 
 export function Roles() {
+  const [active, setActive] = useState(1);
+  const reduceMotion = useReducedMotion();
+  const role = roles[active];
+
   return (
     <section id="roles" className="relative scroll-mt-24 overflow-hidden bg-canvas py-24 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute -right-32 top-32 h-96 w-96 rounded-full bg-mint/80 blur-3xl" />
@@ -717,71 +744,161 @@ export function Roles() {
         <SectionHead
           eyebrow="Role-based workspaces"
           title="Eight people sign in. Eight different hospitals appear."
-          sub="The software adjusts itself to each person’s role and branch. Four of the cards below carry the real dashboard from the product."
+          sub="The software adjusts itself to each person’s role and branch. Choose a role to see their workspace — seven carry the real screen from the product."
         />
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 xl:grid-cols-4 [perspective:1500px]">
-          {roles.map((role, index) => (
-            <Reveal key={role.name} delay={(index % 4) * 0.09} className="h-full">
-              <Tilt max={6} className="h-full">
-                <article className="card3d group relative flex h-full flex-col overflow-hidden rounded-[1.7rem] p-6">
-                  <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
+        <div className="mt-16 grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[22rem_minmax(0,1fr)]">
+          {/* Role index: divided rows on desktop, a scroll strip on mobile */}
+          <div
+            role="tablist"
+            aria-label="Staff roles"
+            onKeyDown={(event) => handleTabKeyDown(event, active, roles.length, setActive)}
+            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:border-t lg:border-borderline lg:px-0 lg:pb-0"
+          >
+            {roles.map((item, index) => {
+              const selected = index === active;
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  role="tab"
+                  id={`role-tab-${index}`}
+                  aria-selected={selected}
+                  aria-controls="role-panel"
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(index)}
+                  onMouseEnter={() => setActive(index)}
+                  onFocus={() => setActive(index)}
+                  className={`group relative flex shrink-0 items-center gap-3 rounded-full px-4 py-2.5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:w-full lg:shrink lg:rounded-none lg:border-b lg:border-borderline lg:px-5 lg:py-[1.15rem] ${
+                    selected
+                      ? 'bg-gradient-to-r from-primary to-hover text-white shadow-glow'
+                      : 'border border-borderline bg-white/80 text-ink hover:border-aqua hover:bg-ice lg:border-x-0 lg:border-t-0 lg:bg-transparent'
+                  }`}
+                >
+                  {selected && (
+                    <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-1 bg-aqua lg:block" />
+                  )}
                   <span
                     aria-hidden
-                    className="absolute right-5 top-5 font-display text-xs font-extrabold tracking-widest text-hover/60"
+                    className={`hidden font-display text-[11px] font-extrabold tracking-widest lg:block ${
+                      selected ? 'text-mint' : 'text-hover/60'
+                    }`}
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
+                  <span
+                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-full shadow-tile ${
+                      selected ? 'bg-gradient-to-br from-mint to-aqua text-primary' : 'bg-gradient-to-br from-ice to-mint text-primary'
+                    }`}
+                  >
+                    <Icon className="h-[1.1rem] w-[1.1rem]" aria-hidden />
+                  </span>
+                  <span className="whitespace-nowrap font-display text-sm font-bold leading-tight lg:whitespace-normal lg:text-[15px]">
+                    {item.name}
+                  </span>
+                  <ArrowRight
+                    aria-hidden
+                    className={`ml-auto hidden h-4 w-4 shrink-0 transition-all duration-300 lg:block ${
+                      selected ? 'translate-x-0 text-mint opacity-100' : '-translate-x-1 text-hover opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Workspace detail */}
+          <div className="relative min-w-0">
+            <div aria-hidden className="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-br from-aqua/25 via-transparent to-primary/10 blur-xl" />
+            <div
+              id="role-panel"
+              role="tabpanel"
+              aria-labelledby={`role-tab-${active}`}
+              className="card3d relative overflow-hidden rounded-[1.9rem] p-6 sm:p-9"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={role.name}
+                  initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-2 -top-7 select-none font-display text-[7rem] font-extrabold leading-none text-primary/[0.06] sm:text-[9rem]"
+                  >
+                    {String(active + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="relative">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-hover">
+                      Role {String(active + 1).padStart(2, '0')} of 08
+                    </p>
+                    <h3 className="mt-2 text-balance font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+                      {role.name}
+                    </h3>
+                    <p className="mt-3.5 max-w-2xl text-pretty leading-relaxed text-muted">{role.sees}</p>
+                    <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                      {role.tags.map((tag) => (
+                        <li key={tag} className="flex items-center gap-2 text-sm font-bold text-primary">
+                          <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-aqua to-primary text-white shadow-tile">
+                            <Check className="h-3 w-3" aria-hidden />
+                          </span>
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
                   {role.screen ? (
-                    <div className="relative mb-6 [perspective:900px]">
-                      <div aria-hidden className="absolute -inset-2 rounded-[1.4rem] bg-aqua/25 blur-lg" />
-                      <div className="relative overflow-hidden rounded-xl bg-white p-1 shadow-depth ring-1 ring-borderline transition-transform duration-500 [transform:rotateX(9deg)_rotateY(-7deg)_rotateZ(-1deg)] group-hover:[transform:rotateX(0deg)_rotateY(0deg)_rotateZ(0deg)]">
-                        <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
-                          <Image
-                            src={role.screen.src}
-                            alt={role.screen.alt}
-                            fill
-                            sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 300px"
-                            className="object-cover object-top"
-                          />
-                          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-primary/10" />
-                        </div>
+                    <figure className="relative mt-8 overflow-hidden rounded-2xl bg-white shadow-depth ring-1 ring-borderline">
+                      <div className="flex items-center gap-2 border-b border-borderline bg-gradient-to-r from-ice to-white px-4 py-2.5">
+                        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-aqua" />
+                        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-hover/60" />
+                        <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-primary/40" />
+                        <span className="ml-2 truncate text-xs font-bold text-muted">
+                          Atriowings HMS · {role.name}
+                        </span>
+                        <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ice px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-primary ring-1 ring-borderline">
+                          <span className="h-1.5 w-1.5 rounded-full bg-success" /> Real screen
+                        </span>
                       </div>
-                      <span className="glass absolute -bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-primary shadow-depth">
-                        <span className="h-1.5 w-1.5 rounded-full bg-success" /> Real screen
-                      </span>
-                    </div>
+                      <div className="relative aspect-[1366/768] w-full">
+                        <Image
+                          src={role.screen.src}
+                          alt={role.screen.alt}
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 820px"
+                          className="object-cover"
+                        />
+                      </div>
+                    </figure>
                   ) : (
-                    <div className="relative mb-6 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-borderline bg-gradient-to-br from-ice via-mint/60 to-aqua/25">
-                      <div aria-hidden className="absolute h-36 w-36 rounded-full border border-aqua/40" />
-                      <div aria-hidden className="absolute h-52 w-52 rounded-full border border-dashed border-hover/25" />
-                      <EcgLine className="absolute inset-x-0 top-1/2 h-10 w-full -translate-y-1/2 text-aqua/50" />
-                      <span className="float-slow relative" style={{ animationDelay: `${-index * 1.3}s` }}>
+                    <div className="mesh-dark relative mt-8 flex aspect-[1366/768] min-h-[24rem] w-full flex-col items-center justify-center overflow-hidden rounded-2xl px-6 py-10 text-center shadow-depth sm:min-h-0">
+                      <div aria-hidden className="pointer-events-none absolute h-56 w-56 rounded-full border border-aqua/30" />
+                      <div aria-hidden className="pointer-events-none absolute h-80 w-80 rounded-full border border-dashed border-mint/20" />
+                      <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-aqua/20 blur-3xl" />
+                      <EcgLine className="pointer-events-none absolute inset-x-0 top-1/2 h-16 w-full -translate-y-1/2 text-aqua/35" />
+                      <span className="float-slow relative">
                         <IconTile icon={role.icon} />
                       </span>
+                      <p className="relative mt-6 max-w-md text-balance font-display text-xl font-bold leading-snug text-white sm:text-2xl">
+                        One control room for every hospital in the group
+                      </p>
+                      <p className="relative mt-3 max-w-md text-sm leading-relaxed text-mint/80">
+                        Guided onboarding, module entitlements switched on per organization, signed
+                        subscription licenses, and platform health — with strict isolation between
+                        every hospital.
+                      </p>
                     </div>
                   )}
-
-                  <h3 className="relative font-display text-xl font-bold leading-tight tracking-tight text-ink">
-                    {role.name}
-                  </h3>
-                  <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-muted">{role.sees}</p>
-
-                  <ul className="relative mt-5 flex flex-wrap gap-1.5 border-t border-borderline pt-5">
-                    {role.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full bg-ice px-2.5 py-1 text-[11px] font-bold text-primary shadow-[inset_0_1px_0_rgba(255,255,255,.9)] ring-1 ring-borderline"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </Tilt>
-            </Reveal>
-          ))}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -789,41 +906,8 @@ export function Roles() {
 }
 
 /* ===================================================================== */
-/*  Benefits + built-in safeguards                                       */
+/*  Safeguards — controls as a table, not cards                          */
 /* ===================================================================== */
-
-const benefits: { icon: LucideIcon; title: string; copy: string }[] = [
-  {
-    icon: Workflow,
-    title: 'Registered once, never re-typed',
-    copy: 'One MRN follows the patient from reception to consultation, lab, pharmacy, billing and the ward — no paper registers, no repeated data entry.',
-  },
-  {
-    icon: Bell,
-    title: 'The hospital tells you what needs you',
-    copy: 'Live daily workload per person, critical lab value alerts, pending approvals and emergency wait-time escalation.',
-  },
-  {
-    icon: Receipt,
-    title: 'Charges capture themselves',
-    copy: 'Consultation, lab, scans, medicines and inpatient care flow into a single itemized invoice with tariffs, discounts and advances.',
-  },
-  {
-    icon: BedDouble,
-    title: 'Beds, queues and stock stay live',
-    copy: 'A visual bed board, a queue that moves on the waiting room TV, and inventory with low-stock and near-expiry alerts.',
-  },
-  {
-    icon: UserCheck,
-    title: 'Patients carry their own records',
-    copy: 'Prescriptions, verified reports, invoices and discharge summaries in the patient portal, with follow-up booking.',
-  },
-  {
-    icon: Building2,
-    title: 'Branches without the blur',
-    copy: 'Multiple organizations and branches under one platform, each with its own modules, license, tariffs and staff.',
-  },
-];
 
 const safeguards: { icon: LucideIcon; title: string; copy: string }[] = [
   {
@@ -868,206 +952,52 @@ const safeguards: { icon: LucideIcon; title: string; copy: string }[] = [
   },
 ];
 
-export function Benefits() {
+export function Safeguards() {
   return (
-    <section id="benefits" className="mesh relative scroll-mt-24 overflow-hidden py-24 lg:py-32">
-      <div aria-hidden className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
+    <section id="safeguards" className="mesh-dark relative scroll-mt-24 overflow-hidden py-24 lg:py-32">
+      <div aria-hidden className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-hover/20 blur-3xl" />
+      <EcgLine className="pointer-events-none absolute inset-x-0 bottom-8 h-16 w-full text-aqua/10" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHead
-          eyebrow="Why hospitals choose it"
-          title="Calmer days, because the system does the chasing"
-          sub="Every benefit below is a workflow that already exists in the software — not a promise about a future release."
+          dark
+          eyebrow="Built-in safeguards"
+          title="Controls the software refuses to skip"
+          sub="Financial and clinical controls are enforced by the system itself — they do not depend on someone remembering a rule at the end of a long shift."
         />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.map((benefit, index) => (
-            <Reveal key={benefit.title} delay={(index % 3) * 0.1} className="h-full">
-              <article className="card3d group relative h-full overflow-hidden rounded-[1.6rem] p-7 transition-transform duration-500 hover:-translate-y-2">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-14 -top-14 h-36 w-36 rounded-full bg-mint opacity-70 blur-2xl transition-transform duration-500 group-hover:scale-150"
-                />
-                <div className="relative">
-                  <IconTile icon={benefit.icon} />
-                  <h3 className="mt-5 font-display text-lg font-bold leading-snug tracking-tight text-ink">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{benefit.copy}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Safeguards: a dark, vault-like slab */}
-        <Reveal delay={0.08}>
-          <div className="mesh-dark relative mt-10 overflow-hidden rounded-[2rem] p-7 shadow-depth sm:p-10 lg:p-12">
-            <div aria-hidden className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
-            <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-aqua/20 blur-3xl" />
-            <EcgLine className="pointer-events-none absolute inset-x-0 bottom-6 h-16 w-full text-aqua/15" />
-
-            <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl">
-                <p className="inline-flex items-center gap-2 rounded-full border border-aqua/35 bg-aqua/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-mint">
-                  <ShieldCheck className="h-3.5 w-3.5 text-aqua" aria-hidden /> Built-in safeguards
-                </p>
-                <h3 className="mt-5 text-balance font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
-                  Controls the software refuses to skip
-                </h3>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-mint/75">
-                Financial and clinical controls are enforced by the system itself — they do not
-                depend on someone remembering a rule at the end of a long shift.
-              </p>
-            </div>
-
-            <ul className="relative mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {safeguards.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li
-                    key={item.title}
-                    className="group relative overflow-hidden rounded-2xl border border-mint/15 bg-white/[0.06] p-5 backdrop-blur transition-all duration-500 hover:-translate-y-1.5 hover:border-aqua/40 hover:bg-white/[0.09]"
-                  >
-                    <span aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-aqua/70 to-transparent" />
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-mint via-aqua to-hover text-ink shadow-tile">
-                      <Icon className="h-5 w-5" aria-hidden />
+        <div className="mt-16 border-t border-mint/15">
+          {safeguards.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <Reveal key={item.title} delay={(index % 4) * 0.06}>
+                <div className="group relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-mint/15 px-2 py-6 transition-colors duration-500 hover:bg-white/[0.045] sm:grid-cols-[3rem_minmax(0,4fr)_minmax(0,6fr)_1.75rem] sm:items-center sm:gap-x-7 sm:px-5">
+                  <span
+                    aria-hidden
+                    className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-mint via-aqua to-hover transition-transform duration-500 group-hover:scale-y-100"
+                  />
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-mint via-aqua to-hover text-ink shadow-tile sm:h-12 sm:w-12">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <h3 className="flex min-w-0 items-baseline gap-3 font-display text-base font-bold leading-snug text-white sm:text-lg">
+                    <span aria-hidden className="hidden font-display text-[11px] font-extrabold tracking-widest text-aqua/80 lg:inline">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <h4 className="mt-4 font-display text-[15px] font-bold leading-snug text-white">{item.title}</h4>
-                    <p className="mt-2 text-[13px] leading-relaxed text-mint/75">{item.copy}</p>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ===================================================================== */
-/*  How it works — onboarding, exactly as the product does it            */
-/* ===================================================================== */
-
-const onboarding: { icon: LucideIcon; title: string; copy: string; points: string[] }[] = [
-  {
-    icon: Hospital,
-    title: 'Onboard the hospital',
-    copy: 'A guided flow provisions the organization, its main branch, the admin account and starter departments.',
-    points: ['Organization & main branch', 'Admin account', 'Starter departments'],
-  },
-  {
-    icon: KeyRound,
-    title: 'Enable modules & license',
-    copy: 'Modules are switched on per organization, and a signed subscription license is issued and verified.',
-    points: ['Module entitlements', 'Signed license', 'Branch setup'],
-  },
-  {
-    icon: Users,
-    title: 'Set up staff & roles',
-    copy: 'Staff accounts get branch and department access with granular role permissions — each person sees their own workspace.',
-    points: ['8 role workspaces', 'Doctor schedules & leave', 'Tariffs, GST & token prefixes'],
-  },
-  {
-    icon: Upload,
-    title: 'Import data, dry-run first',
-    copy: 'Patients, tariffs and medicines import in bulk, with mandatory dry-run error checking before anything is committed.',
-    points: ['Patients & tariffs', 'Medicines', 'Errors caught before commit'],
-  },
-  {
-    icon: Rocket,
-    title: 'Run the hospital, live',
-    copy: 'Registration to discharge on one record, with dashboards, audit logs and platform health watching over it.',
-    points: ['Live queues & bed board', 'Reports & analytics', 'Audit & privacy controls'],
-  },
-];
-
-export function HowItWorks() {
-  return (
-    <section id="how" className="relative scroll-mt-24 overflow-hidden bg-canvas py-24 lg:py-32">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-72 w-[52rem] -translate-x-1/2 rounded-full bg-mint/80 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHead
-          eyebrow="How it works"
-          title="From a new hospital to a live one, in five moves"
-          sub="The onboarding the product itself provides — guided provisioning, licensed modules, role setup and a dry-run before your data lands."
-        />
-
-        <div className="relative mt-20">
-          {/* The trace the steps climb along */}
-          <EcgLine className="pointer-events-none absolute -top-8 left-0 hidden h-14 w-full text-aqua/60 drop-shadow-[0_0_10px_rgba(93,193,185,.7)] lg:block" />
-
-          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5 [perspective:1500px]">
-            {onboarding.map((step, index) => (
-              <Reveal
-                key={step.title}
-                delay={index * 0.1}
-                className={`h-full ${index === 4 ? 'sm:col-span-2 lg:col-span-1' : ''}`}
-              >
-                <div className={`h-full ${index % 2 === 1 ? 'lg:translate-y-10' : ''}`}>
-                  <Tilt max={6} className="h-full">
-                    <article className="card3d relative flex h-full flex-col overflow-hidden rounded-[1.6rem] p-6">
-                      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ice to-transparent" />
-                      <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
-
-                      <div className="relative flex items-start justify-between">
-                        <IconTile icon={step.icon} />
-                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-mint via-aqua to-primary font-display text-sm font-extrabold text-ink shadow-tile ring-4 ring-ice">
-                          {index + 1}
-                        </span>
-                      </div>
-
-                      <h3 className="relative mt-5 font-display text-lg font-bold leading-snug tracking-tight text-ink">
-                        {step.title}
-                      </h3>
-                      <p className="relative mt-2.5 flex-1 text-[13px] leading-relaxed text-muted">{step.copy}</p>
-
-                      <ul className="relative mt-5 space-y-2 border-t border-borderline pt-5">
-                        {step.points.map((point) => (
-                          <li key={point} className="flex items-start gap-2 text-xs font-semibold leading-snug text-primary">
-                            <FileCheck className="mt-px h-3.5 w-3.5 shrink-0 text-hover" aria-hidden />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-
-                      {index < onboarding.length - 1 && (
-                        <ArrowRight
-                          aria-hidden
-                          className="absolute -right-1 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-aqua lg:block"
-                        />
-                      )}
-                    </article>
-                  </Tilt>
+                    {item.title}
+                  </h3>
+                  <p className="col-start-2 min-w-0 text-sm leading-relaxed text-mint/75 sm:col-start-auto">
+                    {item.copy}
+                  </p>
+                  <span className="hidden h-7 w-7 place-items-center rounded-full border border-aqua/40 bg-aqua/10 text-aqua sm:grid">
+                    <Check className="h-3.5 w-3.5" aria-hidden />
+                  </span>
                 </div>
               </Reveal>
-            ))}
-          </ol>
+            );
+          })}
         </div>
-
-        <Reveal delay={0.1}>
-          <div className="mx-auto mt-16 flex max-w-3xl flex-col items-center gap-4 text-center lg:mt-24">
-            <span className="inline-flex items-center gap-2 rounded-full border border-borderline bg-white/80 px-4 py-2 text-xs font-bold text-muted shadow-depth">
-              <Database className="h-4 w-4 text-primary" aria-hidden />
-              Mandatory dry-run error checking before any import is committed
-            </span>
-            <p className="text-sm leading-relaxed text-muted">
-              No invented go-live timelines and no guarantees we cannot show you in the product.
-              Book a demo and watch the onboarding flow, the module switches and the dry-run
-              import happen on a real screen.
-            </p>
-            <a
-              href="#demo"
-              className="btn-shine group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-hover to-primary px-7 py-4 font-display text-base font-bold text-white shadow-glow transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2"
-            >
-              See it on a real screen
-              <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-            </a>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -152,7 +152,7 @@ export function SectionHead({
         {title}
       </h2>
 
-      {/* One heartbeat, centred on a fading hairline. */}
+      {/* ECG trace, centred on a fading hairline. */}
       <div
         className={`mt-6 flex items-center gap-3 ${centered ? "justify-center" : "justify-start"}`}
         aria-hidden="true"

@@ -53,29 +53,39 @@ function Cell({ value, highlight }: { value: boolean | string; highlight?: boole
 
 export default function PricingClient() {
   const [billing, setBilling] = useState<Billing>("monthly");
+  // Truthful yearly saving, computed from the actual config prices:
+  // yearly = 10 x monthly, so this is 2 months free (~17% saved).
+  const monthsFree = Math.min(...plans.map((p) => 12 - p.yearly / p.monthly));
+  const yearlyBadge =
+    monthsFree >= 0.95
+      ? `${Math.round(monthsFree)} month${Math.round(monthsFree) > 1 ? "s" : ""} free`
+      : null;
 
   return (
     <>
       {/* ---------- hero + plans ---------- */}
-      <section className="mesh relative overflow-hidden bg-canvas pb-28 pt-36 sm:pt-44">
+      <section className="mesh relative overflow-hidden bg-canvas pb-14 pt-5 sm:pt-6">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
           <div className="absolute left-1/2 top-0 h-80 w-[52rem] -translate-x-1/2 rounded-full bg-mint/80 blur-3xl" />
           <div className="absolute -left-32 top-64 h-72 w-72 rounded-full bg-aqua/20 blur-3xl" />
           <div className="absolute -right-32 top-40 h-72 w-72 rounded-full bg-aqua/15 blur-3xl" />
-          <EcgLine className="absolute left-0 top-28 h-14 w-full text-aqua/40" />
+          <EcgLine className="absolute left-0 top-0 h-8 w-full text-aqua/40" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+          {/* Compact head: pricing must be on the first screen, not below it. */}
           <SectionHead
             eyebrow="Pricing"
-            title="Pay for the hospital you run. Grow into the rest."
-            sub="Standard, Pro and Premium switch on modules of the same system — so starting small never means starting over. Every plan begins with a demo and a written quote for your hospital."
+            title="Pricing for the hospital you run."
+            sub="Standard, Pro and Premium — the same system, with modules switched on as you grow."
+            className="[&_h2]:!mt-2.5 [&_h2]:!text-[1.65rem] sm:[&_h2]:!text-[2.1rem] lg:[&_h2]:!text-[2.35rem] [&>div]:!mt-2.5 [&_p]:!mt-2 [&_p]:!max-w-2xl [&_p]:!text-[15px]"
           />
 
-          {/* tactile billing toggle */}
-          <Reveal className="mt-12 flex flex-col items-center">
+          {/* Large Monthly / Yearly toggle — the visual hero of this page,
+              visible immediately under the compact heading. */}
+          <Reveal className="mt-5 flex flex-col items-center">
             <div
-              className="relative flex rounded-full border border-borderline bg-white/80 p-1.5 shadow-[inset_0_2px_8px_rgba(0,89,84,0.12),0_12px_28px_-14px_rgba(0,89,84,0.4)] backdrop-blur"
+              className="relative flex w-full max-w-md rounded-full border border-borderline bg-white/85 p-2 shadow-[inset_0_2px_10px_rgba(0,89,84,0.14),0_18px_36px_-16px_rgba(0,89,84,0.45)] backdrop-blur sm:max-w-lg"
               role="radiogroup"
               aria-label="Billing period"
             >
@@ -86,7 +96,7 @@ export default function PricingClient() {
                   role="radio"
                   aria-checked={billing === b}
                   onClick={() => setBilling(b)}
-                  className={`relative rounded-full px-7 py-3 font-display text-sm font-bold capitalize transition-colors duration-300 sm:px-9 ${
+                  className={`relative flex-1 rounded-full px-4 py-4 font-display text-base font-bold capitalize transition-colors duration-300 sm:px-8 sm:text-lg ${
                     billing === b ? "text-white" : "text-muted hover:text-primary"
                   }`}
                 >
@@ -97,11 +107,24 @@ export default function PricingClient() {
                       className="absolute inset-0 rounded-full bg-gradient-to-b from-hover via-primary to-primary shadow-glow"
                     />
                   )}
-                  <span className="relative">{b}</span>
+                  <span className="relative flex items-center justify-center gap-2">
+                    {b}
+                    {b === "yearly" && yearlyBadge && (
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-bold normal-case tracking-normal ${
+                          billing === "yearly"
+                            ? "bg-gradient-to-b from-mint to-aqua text-ink"
+                            : "bg-ice text-primary"
+                        }`}
+                      >
+                        {yearlyBadge}
+                      </span>
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
-            <p className="mt-4 h-5 text-sm font-medium text-muted" aria-live="polite">
+            <p className="mt-2.5 h-5 text-sm font-semibold text-muted" aria-live="polite">
               {billing === "yearly"
                 ? "One annual payment — per-month equivalent shown under each price."
                 : "Pay as you go, month by month."}
@@ -109,7 +132,7 @@ export default function PricingClient() {
           </Reveal>
 
           {/* plan cards */}
-          <div className="mt-12 grid items-stretch gap-7 lg:grid-cols-3 lg:gap-6 xl:gap-8">
+          <div className="mt-6 grid items-stretch gap-7 lg:grid-cols-3 lg:gap-6 xl:gap-8">
             {plans.map((plan, i) => {
               const popular = Boolean(plan.popular);
               const Icon = PLAN_ICONS[i % PLAN_ICONS.length];

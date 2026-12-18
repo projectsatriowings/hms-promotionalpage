@@ -6,29 +6,29 @@
  *  feature-comparison table all live below. No other file needs
  *  to be touched to update them.
  *
- *  ⚠️  PLACEHOLDERS: the email, phone, address and every price
- *      in this file are placeholders, not real company details
- *      or approved pricing. Replace them before going live.
+ *  ⚠️  PRICES in this file are placeholders, not approved pricing.
+ *      Contact details below are the real company details.
  * ============================================================
  */
 
 export const siteConfig = {
   /** Product name, used in the nav, footer, page titles and SEO. */
   name: "Atriowings HMS",
-  /** EDIT HERE: public contact email (placeholder). */
-  email: "hello@example.com",
-  /** EDIT HERE: public phone number, shown as written (placeholder). */
-  phone: "+91 00000 00000",
+  /** Public contact email. */
+  email: "sales@atriowings.in",
+  /** Public phone number, shown as written. */
+  phone: "+91 88259 48859",
   /**
    * EDIT HERE: WhatsApp number in international format with no
    * spaces or "+", e.g. "919876543210". Leave empty ("") to hide
    * every WhatsApp button on the site.
    */
-  whatsapp: "",
-  /** EDIT HERE: office address (placeholder). */
-  address: "Address to be updated",
+  whatsapp: "918825948859",
+  /** Office address. */
+  address:
+    "No. 1, Gurudev Complex, 57th St, Venkatraman Nagar, Korattur, Chennai, Tamil Nadu 600 080",
   /** EDIT HERE: inbox that "Book a Demo" enquiries are sent to. */
-  demoEmail: "hello@example.com",
+  demoEmail: "sales@atriowings.in",
 } as const;
 
 /* ------------------------------------------------------------

@@ -104,7 +104,7 @@ export default function Footer() {
           <Column title="Product" links={PRODUCT} />
           <Column title="Company" links={COMPANY} />
 
-          {/* Contact — values from lib/site-config.ts (placeholders for now). */}
+          {/* Contact — values from lib/site-config.ts. */}
           <div>
             <h3 className="text-[0.68rem] font-bold uppercase tracking-[0.26em] text-aqua">
               Contact
@@ -154,10 +154,6 @@ export default function Footer() {
                 <span className="pt-2 font-medium leading-relaxed">{siteConfig.address}</span>
               </li>
             </ul>
-            {/* EDIT HERE: remove this note once real details are in site-config.ts */}
-            <p className="mt-5 text-xs italic text-mint/45">
-              Contact details are placeholders, to be updated.
-            </p>
           </div>
         </div>
 

@@ -15,7 +15,7 @@
  * /public/atriowings-hms-logo.png if the team prefers that file.
  */
 
-/** One heartbeat, drawn left to right across the tile. */
+/** ECG trace, drawn left to right across the tile. */
 const ECG_PATH =
   "M6 36 H17 L20.5 30.5 L24 36 H27.5 L31 15 L36.5 48 L40 36 H44 L47 31.5 L50 36 H58";
 

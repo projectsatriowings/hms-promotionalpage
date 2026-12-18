@@ -45,17 +45,79 @@ Ink `#0A2524` · Muted `#3D615E` · Success `#059669` · Amber `#D97706` · Red 
 ## Placeholders to replace before launch
 
 1. **Prices** in `lib/site-config.ts` are editable placeholders, not final pricing.
-2. **Contact email** `hello@example.com`, phone and address in `siteConfig`.
-3. **Demo form** has no backend yet: it validates, shows a success summary, and offers
-   copy-to-clipboard plus a `mailto:` link to `siteConfig.demoEmail`. Connect your CRM/API in
-   `components/DemoForm.tsx` when ready.
-4. Plan limits (beds/users/branches), support hours, Privacy/Terms pages and final domain
+2. Plan limits (beds/users/branches), support hours, Privacy/Terms pages and final domain
    were not supplied, so none are claimed on the site.
+
+## Enquiry form email (Book a Demo)
+
+The demo form posts to `app/api/enquiry/route.ts`, which emails the sales inbox
+through your mail provider's SMTP. Credentials are read from environment
+variables only — never hardcode a password in code.
+
+Create a file named `.env.local` in the project root (see `.env.example`) and
+use the block for your provider:
+
+```bash
+# Gmail / Google Workspace
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=sales@atriowings.in
+SMTP_APP_PASSWORD=<app password>
+ENQUIRY_TO_EMAIL=sales@atriowings.in
+```
+
+```bash
+# Zoho Mail
+SMTP_HOST=smtp.zoho.in
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=sales@atriowings.in
+SMTP_APP_PASSWORD=<app password>
+ENQUIRY_TO_EMAIL=sales@atriowings.in
+```
+
+```bash
+# Outlook / Microsoft 365
+SMTP_HOST=smtp.office365.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=sales@atriowings.in
+SMTP_APP_PASSWORD=<app password>
+ENQUIRY_TO_EMAIL=sales@atriowings.in
+```
+
+```bash
+# cPanel / hosting mail
+SMTP_HOST=mail.atriowings.in
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=sales@atriowings.in
+SMTP_APP_PASSWORD=<mailbox password>
+ENQUIRY_TO_EMAIL=sales@atriowings.in
+```
+
+Defaults if omitted: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`,
+`SMTP_SECURE=true` on port 465 (false otherwise). `SMTP_PASSWORD` works as an
+alias for `SMTP_APP_PASSWORD`; optional `SMTP_FROM` defaults to `SMTP_USER`.
+If sending fails, the server terminal logs the SMTP error code (never the
+password) to help debugging.
+
+Then restart the dev server (`npm run dev`) — or redeploy in production, setting
+the same variables in your host's environment settings.
+
+⚠️ **Never commit or ZIP `.env.local`.** It is already covered by `.gitignore`
+(`.env*.local`). Without these variables the site still runs; the API simply
+returns `503 Email not configured` and the form shows the sales email instead.
+
+Contact details on the site: sales@atriowings.in · +91 88259 48859 ·
+No. 1, Gurudev Complex, 57th St, Venkatraman Nagar, Korattur, Chennai, Tamil Nadu 600 080
+(edit in `lib/site-config.ts`).
 
 ## Project structure
 
 ```
-app/            layout, Home page, Pricing page, global styles
+app/            layout, Home page, Pricing page, global styles, api/enquiry (form email)
 components/     Nav, Footer, Logo, Hero, HomeSections, Screens, Faq, DemoForm, PricingClient, ui
 lib/            site-config.ts (prices + contact)
 public/         hero image, logo, screens/ (10 real product screenshots, sample data)

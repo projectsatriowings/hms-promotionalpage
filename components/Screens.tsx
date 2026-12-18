@@ -269,7 +269,7 @@ export default function Screens() {
         <SectionHead
           dark
           eyebrow="The real product"
-          title="Ten screens. One hospital, in rhythm."
+          title="Ten screens from the real product."
           sub="Not mockups — the actual Atriowings HMS, shown with a demo hospital and sample data. Step through it the way your team would work through a day."
         />
 

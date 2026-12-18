@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Book a Demo. There is no backend yet, by design: on submit the form
- * prepares a ready-to-send email (mailto) plus a copy-to-clipboard
- * summary, so no enquiry is ever silently lost. Plan preselection
- * arrives as /?plan=Pro#demo from the Pricing page.
+ * Book a Demo. On submit the form posts to /api/enquiry, which emails
+ * the sales inbox server-side (credentials in env vars only). If email
+ * is unavailable, the visitor sees the sales address instead. Plan
+ * preselection arrives as /?plan=Pro#demo from the Pricing page.
  */
 
 import { Suspense, useMemo, useState } from "react";
@@ -15,12 +15,12 @@ import {
   CalendarCheck2,
   Check,
   Copy,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
   PencilLine,
   Phone,
-  Send,
   ShieldCheck,
 } from "lucide-react";
 import { EcgLine, Reveal } from "@/components/ui";
@@ -91,6 +91,9 @@ function DemoFormInner() {
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot, stays empty
 
   const set = <K extends keyof Fields>(key: K, value: Fields[K]) => {
     setFields((f) => ({ ...f, [key]: value }));
@@ -119,11 +122,27 @@ function DemoFormInner() {
       ? `https://wa.me/${whatsappDigits}`
       : undefined;
 
-  const onSubmit = (ev: React.FormEvent) => {
+  const onSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     const e = validate(fields);
     setErrors(e);
-    if (Object.keys(e).length === 0) setSubmitted(true);
+    setServerError("");
+    if (Object.keys(e).length > 0) return;
+    setSending(true);
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, website }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (res.ok && data?.ok) setSubmitted(true);
+      else setServerError(data?.error || "Your enquiry could not be sent.");
+    } catch {
+      setServerError("Your enquiry could not be sent.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const copySummary = async () => {
@@ -144,7 +163,7 @@ function DemoFormInner() {
   const contacts = [
     { icon: Mail, label: "Email us", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
     { icon: Phone, label: "Call us", value: siteConfig.phone, href: `tel:${String(siteConfig.phone).replace(/[^+\d]/g, "")}` },
-    { icon: MessageCircle, label: "WhatsApp", value: siteConfig.whatsapp, href: whatsappHref },
+    { icon: MessageCircle, label: "WhatsApp", value: siteConfig.phone, href: whatsappHref },
     { icon: MapPin, label: "Visit", value: siteConfig.address, href: undefined },
   ].filter((c) => String(c.value).trim().length > 0); // e.g. WhatsApp hidden until a number is set in config
 
@@ -183,7 +202,7 @@ function DemoFormInner() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-aqua">{label}</span>
-                        <span className="block truncate font-semibold text-white">{value}</span>
+                        <span className="block font-semibold leading-snug text-white">{value}</span>
                       </span>
                     </>
                   );
@@ -205,8 +224,8 @@ function DemoFormInner() {
 
               <p className="relative mt-auto flex items-start gap-2.5 pt-9 text-[13px] leading-relaxed text-mint/60">
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-aqua" />
-                Contact details above are placeholders from lib/site-config.ts — replace them
-                with your real email, phone and address before launch.
+                Your enquiry goes straight to our sales team — we will reply to the email
+                and phone you share here.
               </p>
             </div>
           </Reveal>
@@ -226,23 +245,16 @@ function DemoFormInner() {
                       <Check className="h-8 w-8" strokeWidth={2.6} />
                     </span>
                     <h3 className="mt-6 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                      Your demo request is ready, {fields.name.trim().split(" ")[0]}.
+                      Thank you — your demo request is in, {fields.name.trim().split(" ")[0]}.
                     </h3>
                     <p className="mt-3 leading-relaxed text-muted">
-                      This site has no backend yet, so nothing was sent silently. One tap opens
-                      your email app with everything filled in — or copy the summary and send it
-                      however you like.
+                      Your enquiry has been emailed to {siteConfig.demoEmail}. Our team will
+                      contact you to schedule the walkthrough. A copy of what you sent is below.
                     </p>
                     <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-borderline bg-ice/80 p-5 font-sans text-sm leading-relaxed text-ink shadow-[inset_0_2px_8px_rgba(0,89,84,0.07)]">
                       {summary}
                     </pre>
                     <div className="mt-6 flex flex-wrap gap-3">
-                      <a
-                        href={mailto}
-                        className="btn-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-hover to-primary px-6 py-3.5 font-display text-sm font-bold text-white shadow-depth transition hover:-translate-y-0.5 hover:shadow-glow"
-                      >
-                        <Send className="h-4 w-4" /> Open email to {siteConfig.demoEmail}
-                      </a>
                       <button
                         type="button"
                         onClick={copySummary}
@@ -276,6 +288,16 @@ function DemoFormInner() {
                       Four details and we can prepare a demo around your hospital, not a generic tour.
                     </p>
 
+                    <input
+                      type="text"
+                      name="website"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     <div className="mt-7 grid gap-5 sm:grid-cols-2">
                       <div>
                         <label htmlFor="demo-name" className={labelCls}>Your name *</label>
@@ -368,16 +390,25 @@ function DemoFormInner() {
                       />
                     </div>
 
+                    {serverError && (
+                      <p className="mt-5 rounded-2xl border border-emergency/40 bg-white px-4 py-3 text-sm font-semibold text-emergency" role="alert">
+                        {serverError} Please email us at{" "}
+                        <a href={mailto} className="underline">{siteConfig.demoEmail}</a> or call{" "}
+                        {siteConfig.phone}.
+                      </p>
+                    )}
                     <button
                       type="submit"
+                      disabled={sending}
                       className="btn-shine mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-hover to-primary px-8 py-4 font-display text-base font-bold text-white shadow-depth transition hover:-translate-y-0.5 hover:shadow-glow sm:w-auto"
                     >
-                      <CalendarCheck2 className="h-5 w-5" /> Book my demo
+                      {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <CalendarCheck2 className="h-5 w-5" />}
+                      {sending ? "Sending…" : "Book my demo"}
                     </button>
                     <p className="mt-4 text-[13px] leading-relaxed text-muted/85">
-                      No backend yet: submitting prepares a ready-to-send email to{" "}
-                      <span className="font-semibold text-primary">{siteConfig.demoEmail}</span> and a
-                      copyable summary. Your details never leave your device until you send them.
+                      Submitting emails your enquiry to{" "}
+                      <span className="font-semibold text-primary">{siteConfig.demoEmail}</span>. We use
+                      your details only to arrange your demo.
                     </p>
                   </motion.form>
                 )}

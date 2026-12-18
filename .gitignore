@@ -1,7 +1,4 @@
 node_modules/
 .next/
 .env*.local
-
-*.tsbuildinfo
-.env*
-.vercel/
+.env.local
