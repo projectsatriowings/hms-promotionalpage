@@ -74,11 +74,11 @@ export default function Footer() {
       {/* The heartbeat the page ends on. */}
       <div className="relative">
         <div className="glow-line" aria-hidden="true" />
-        <EcgLine className="mx-auto h-14 w-full max-w-5xl text-aqua opacity-80" />
+        <EcgLine className="mx-auto h-6 w-full max-w-5xl text-aqua opacity-80" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-10 pt-6 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
+      <div className="relative mx-auto w-full max-w-7xl px-4 pb-4 pt-3 sm:px-6 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
             <Link href="/" aria-label="Atriowings HMS — home" className="inline-block rounded-2xl">
@@ -91,7 +91,7 @@ export default function Footer() {
             </p>
             <Link
               href="/#demo"
-              className="btn-shine group mt-7 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#d5ffff,#5dc1b9)] px-5 py-3 text-sm font-bold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1),0_5px_0_rgba(0,89,84,0.9),0_22px_40px_-14px_rgba(93,193,185,0.9)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5"
+              className="btn-shine group mt-7 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#E4F6EE,#79D1A7)] px-5 py-3 text-sm font-bold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1),0_5px_0_rgba(11,69,57,0.9),0_22px_40px_-14px_rgba(121,209,167,0.85)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5"
             >
               <span className="relative z-[2]">Book a Demo</span>
               <ArrowRight
@@ -157,15 +157,15 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Watermark wordmark, cut off by the bottom bar. */}
+        {/* Watermark wordmark — compact, crisp, full descenders visible. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mt-14 select-none overflow-hidden text-center font-display text-[13.5vw] font-bold leading-[0.78] tracking-tight text-mint/[0.06] lg:text-[9.5rem]"
+          className="pointer-events-none mt-4 select-none pb-1 text-center font-display text-4xl font-bold leading-[1.15] tracking-tight text-mint/[0.14] sm:text-5xl lg:text-6xl"
         >
           Atriowings
         </div>
 
-        <div className="relative -mt-4 flex flex-col items-center justify-between gap-4 border-t border-aqua/20 pt-7 text-xs text-mint/55 sm:flex-row">
+        <div className="relative mt-2 flex flex-col items-center justify-between gap-2.5 border-t border-aqua/20 pt-3 text-xs text-mint/85 sm:flex-row">
           <p>
             © {year} {siteConfig.name}. All rights reserved.
           </p>

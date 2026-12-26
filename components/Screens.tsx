@@ -256,7 +256,7 @@ export default function Screens() {
   };
 
   return (
-    <section id="screens" className="mesh-dark relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+    <section id="screens" className="mesh-dark relative overflow-hidden bg-ink py-10 text-white sm:py-14">
       {/* aqua ECG horizon + stage light */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute left-1/2 top-24 h-96 w-[56rem] -translate-x-1/2 rounded-full bg-aqua/15 blur-3xl" />
@@ -303,89 +303,93 @@ export default function Screens() {
         </Reveal>
 
         {/* ---- 3D coverflow stage ---- */}
-        <div className="relative mt-14 [perspective:1700px]">
+        <div className="relative mt-8 [perspective:1700px] sm:px-2 lg:px-4">
           {/* floor glow / pedestal */}
-          <div className="pointer-events-none absolute inset-x-8 -bottom-8 h-24 rounded-[100%] bg-aqua/25 blur-2xl" aria-hidden />
-          <div className="pointer-events-none absolute inset-x-24 -bottom-3 h-px bg-gradient-to-r from-transparent via-aqua/70 to-transparent" aria-hidden />
+          <div className="pointer-events-none absolute inset-x-8 -bottom-4 h-16 rounded-[100%] bg-aqua/25 blur-2xl" aria-hidden />
+          <div className="pointer-events-none absolute inset-x-24 -bottom-1 h-px bg-gradient-to-r from-transparent via-aqua/70 to-transparent" aria-hidden />
 
-          {/* side screens — real neighbours, rotated into the wings */}
-          {visible.length > 1 && (
-            <>
+          <div className="relative flex items-center justify-center gap-4 lg:gap-[2%]">
+            {/* left side screen — flex item so it never clips or hides under center */}
+            {visible.length > 1 && (
               <button
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={`Previous screen: ${prevScreen.title}`}
-                className="absolute left-0 top-1/2 z-0 hidden w-[36%] cursor-pointer text-left transition-opacity hover:opacity-100 lg:block"
+                className="hidden w-[20%] shrink-0 cursor-pointer text-left transition-opacity hover:opacity-100 lg:block"
                 style={{
-                  transform: "translateY(-52%) rotateY(42deg) scale(0.86)",
-                  transformOrigin: "right center",
-                  opacity: 0.85,
+                  transform: "rotateY(14deg) scale(0.96)",
+                  transformOrigin: "center",
+                  opacity: 0.88,
                 }}
               >
                 <BrowserFrame screen={prevScreen} dim />
-                <span className="mt-3 block pl-2 text-xs font-semibold uppercase tracking-[0.18em] text-aqua/80">
+                <span className="mt-2 block break-words px-1 text-center text-[11px] font-semibold leading-snug text-aqua">
                   ← {prevScreen.title}
                 </span>
               </button>
+            )}
+
+            {/* centre screen */}
+            <div className="relative z-10 w-full sm:w-[90%] lg:w-[56%] shrink-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.src}
+                  initial={{ opacity: 0, rotateY: 10, y: 20, scale: 0.97 }}
+                  animate={{ opacity: 1, rotateY: 0, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotateY: -8, y: 12, scale: 0.98 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ transformStyle: "preserve-3d" }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.14}
+                  onDrag={(_, info) => {
+                    if (Math.abs(info.offset.x) > 6) dragged.current = true;
+                  }}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -70) go(1);
+                    else if (info.offset.x > 70) go(-1);
+                    window.setTimeout(() => (dragged.current = false), 80);
+                  }}
+                  className="group relative cursor-grab active:cursor-grabbing"
+                >
+                  <div className="rounded-2xl shadow-glow">
+                    <BrowserFrame screen={current} priority={safeIndex === 0} />
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Open ${current.title} full size`}
+                    onClick={() => {
+                      if (!dragged.current) setLightbox(true);
+                    }}
+                    className="absolute inset-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+                  >
+                    <span className="glass absolute bottom-4 right-4 flex translate-y-1 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-ink opacity-0 shadow-depth transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <Expand className="h-3.5 w-3.5 text-primary" /> View full size
+                    </span>
+                  </button>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* right side screen — flex item so it never clips or hides under center */}
+            {visible.length > 1 && (
               <button
                 type="button"
                 onClick={() => go(1)}
                 aria-label={`Next screen: ${nextScreen.title}`}
-                className="absolute right-0 top-1/2 z-0 hidden w-[36%] cursor-pointer text-right transition-opacity hover:opacity-100 lg:block"
+                className="hidden w-[20%] shrink-0 cursor-pointer text-right transition-opacity hover:opacity-100 lg:block"
                 style={{
-                  transform: "translateY(-52%) rotateY(-42deg) scale(0.86)",
-                  transformOrigin: "left center",
-                  opacity: 0.85,
+                  transform: "rotateY(-14deg) scale(0.96)",
+                  transformOrigin: "center",
+                  opacity: 0.88,
                 }}
               >
                 <BrowserFrame screen={nextScreen} dim />
-                <span className="mt-3 block pr-2 text-xs font-semibold uppercase tracking-[0.18em] text-aqua/80">
+                <span className="mt-2 block break-words px-1 text-center text-[11px] font-semibold leading-snug text-aqua">
                   {nextScreen.title} →
                 </span>
               </button>
-            </>
-          )}
-
-          {/* centre screen */}
-          <div className="relative z-10 mx-auto w-full sm:w-[88%] lg:w-[70%]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.src}
-                initial={{ opacity: 0, rotateY: 10, y: 26, scale: 0.97 }}
-                animate={{ opacity: 1, rotateY: 0, y: 0, scale: 1 }}
-                exit={{ opacity: 0, rotateY: -8, y: 14, scale: 0.98 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformStyle: "preserve-3d" }}
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.14}
-                onDrag={(_, info) => {
-                  if (Math.abs(info.offset.x) > 6) dragged.current = true;
-                }}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -70) go(1);
-                  else if (info.offset.x > 70) go(-1);
-                  window.setTimeout(() => (dragged.current = false), 80);
-                }}
-                className="group relative cursor-grab active:cursor-grabbing"
-              >
-                <div className="rounded-2xl shadow-glow">
-                  <BrowserFrame screen={current} priority={safeIndex === 0} />
-                </div>
-                <button
-                  type="button"
-                  aria-label={`Open ${current.title} full size`}
-                  onClick={() => {
-                    if (!dragged.current) setLightbox(true);
-                  }}
-                  className="absolute inset-0 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
-                >
-                  <span className="glass absolute bottom-4 right-4 flex translate-y-1 items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold text-ink opacity-0 shadow-depth transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    <Expand className="h-3.5 w-3.5 text-primary" /> View full size
-                  </span>
-                </button>
-              </motion.div>
-            </AnimatePresence>
+            )}
           </div>
 
           {/* arrows */}
@@ -451,8 +455,8 @@ export default function Screens() {
           </motion.div>
         </AnimatePresence>
 
-        {/* thumbnail rail */}
-        <div className="mt-12 flex gap-3 overflow-x-auto pb-3 pt-2 [scrollbar-width:thin] lg:justify-center">
+        {/* thumbnail rail — 5x2 grid on desktop (zero edge clipping), left-aligned scroll strip on mobile */}
+        <div className="mt-8 flex justify-start gap-3 overflow-x-auto px-2 pb-3 pt-2 [scrollbar-width:thin] lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:px-4">
           {visible.map((s, i) => (
             <button
               key={s.src}
@@ -460,18 +464,18 @@ export default function Screens() {
               onClick={() => setIndex(i)}
               aria-label={`Show ${s.title}`}
               aria-current={i === safeIndex}
-              className={`group w-28 shrink-0 text-left transition-all duration-300 sm:w-32 ${
-                i === safeIndex ? "-translate-y-1.5" : "opacity-55 hover:-translate-y-1 hover:opacity-90"
+              className={`group w-36 shrink-0 text-left transition-all duration-300 lg:w-full ${
+                i === safeIndex ? "-translate-y-1" : "opacity-75 hover:-translate-y-0.5 hover:opacity-100"
               }`}
             >
               <span
                 className={`relative block aspect-[1366/768] overflow-hidden rounded-xl border ${
-                  i === safeIndex ? "border-aqua shadow-glow ring-2 ring-aqua/60" : "border-white/15"
+                  i === safeIndex ? "border-aqua shadow-glow ring-2 ring-aqua/60" : "border-white/20"
                 }`}
               >
-                <Image src={s.src} alt="" fill sizes="128px" className="object-cover object-top" />
+                <Image src={s.src} alt="" fill sizes="(max-width: 1024px) 144px, 240px" className="object-cover object-top" />
               </span>
-              <span className={`mt-2 block truncate text-[11px] font-semibold ${i === safeIndex ? "text-white" : "text-mint/70"}`}>
+              <span className={`mt-1.5 block text-center text-[11px] font-semibold leading-snug lg:text-xs ${i === safeIndex ? "text-white" : "text-mint/85"}`}>
                 {s.title}
               </span>
             </button>

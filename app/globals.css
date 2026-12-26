@@ -9,34 +9,34 @@
    (plus white and opacity). Keep tailwind.config.ts in sync.
    ============================================================ */
 :root {
-  --primary: #005954;
-  --hover: #338b85;
-  --aqua: #5dc1b9;
-  --mint: #d5ffff;
-  --ice: #ebf9f8;
-  --canvas: #f4fbfb;
-  --borderline: #cbe7e4;
-  --ink: #0a2524;
-  --muted: #3d615e;
-  --success: #059669;
-  --amber: #d97706;
-  --emergency: #dc2626;
+  --primary: #16A36B;
+  --hover: #0F754C;
+  --aqua: #79D1A7;
+  --mint: #E4F6EE;
+  --ice: #E2F0EC;
+  --canvas: #E4F6EE;
+  --borderline: #93C4B8;
+  --ink: #072E26;
+  --muted: #0F5C4C;
+  --success: #16A36B;
+  --amber: #0F754C;
+  --emergency: #0A4D31;
 
   --shadow-depth:
-    0 1px 2px rgba(10, 37, 36, 0.06),
-    0 12px 32px -12px rgba(0, 89, 84, 0.22),
-    0 32px 64px -32px rgba(10, 37, 36, 0.25);
+    0 1px 2px rgba(7, 46, 38, 0.08),
+    0 12px 32px -12px rgba(15, 92, 76, 0.22),
+    0 32px 64px -32px rgba(7, 46, 38, 0.25);
   --shadow-lift:
-    0 2px 4px rgba(10, 37, 36, 0.05),
-    0 24px 48px -16px rgba(0, 89, 84, 0.3),
-    0 48px 80px -40px rgba(10, 37, 36, 0.32);
+    0 2px 4px rgba(7, 46, 38, 0.06),
+    0 24px 48px -16px rgba(15, 92, 76, 0.3),
+    0 48px 80px -40px rgba(7, 46, 38, 0.32);
   --shadow-glow:
-    0 0 0 1px rgba(93, 193, 185, 0.35),
-    0 18px 50px -12px rgba(93, 193, 185, 0.55);
+    0 0 0 1px rgba(121, 209, 167, 0.4),
+    0 18px 50px -12px rgba(121, 209, 167, 0.55);
   --shadow-tile:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -3px 0 rgba(0, 89, 84, 0.18),
-    0 10px 20px -8px rgba(0, 89, 84, 0.45);
+    inset 0 -3px 0 rgba(15, 92, 76, 0.18),
+    0 10px 20px -8px rgba(11, 69, 57, 0.4);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -94,29 +94,29 @@ body {
   .glass {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.82),
-      rgba(235, 249, 248, 0.62)
+      rgba(255, 255, 255, 0.85),
+      rgba(226, 240, 236, 0.65)
     );
     -webkit-backdrop-filter: blur(18px) saturate(1.5);
     backdrop-filter: blur(18px) saturate(1.5);
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(147, 196, 184, 0.5);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      0 18px 44px -18px rgba(0, 89, 84, 0.35);
+      0 18px 44px -18px rgba(11, 69, 57, 0.28);
   }
 
   .glass-dark {
     background: linear-gradient(
       145deg,
-      rgba(93, 193, 185, 0.16),
-      rgba(0, 89, 84, 0.22)
+      rgba(121, 209, 167, 0.16),
+      rgba(15, 92, 76, 0.28)
     );
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     backdrop-filter: blur(18px) saturate(1.4);
-    border: 1px solid rgba(93, 193, 185, 0.35);
+    border: 1px solid rgba(121, 209, 167, 0.35);
     box-shadow:
-      inset 0 1px 0 rgba(213, 255, 255, 0.28),
-      0 24px 50px -20px rgba(10, 37, 36, 0.65);
+      inset 0 1px 0 rgba(228, 246, 238, 0.25),
+      0 24px 50px -20px rgba(7, 46, 38, 0.65);
   }
 
   /* The signature card: a white slab with a lit top edge, a shaded
@@ -124,12 +124,12 @@ body {
      Reads as a physical object, not a flat rectangle. */
   .card3d {
     position: relative;
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, var(--ice) 135%);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 58%, var(--ice) 140%);
     border: 1px solid var(--borderline);
     border-radius: 1.5rem;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 1),
-      inset 0 -1px 0 rgba(0, 89, 84, 0.08),
+      inset 0 -1px 0 rgba(15, 92, 76, 0.08),
       var(--shadow-depth);
     transition:
       transform 0.55s var(--ease-out-expo),
@@ -140,10 +140,10 @@ body {
   @media (hover: hover) and (pointer: fine) {
     .card3d:hover {
       transform: translateY(-8px);
-      border-color: rgba(93, 193, 185, 0.65);
+      border-color: rgba(121, 209, 167, 0.7);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(0, 89, 84, 0.1),
+        inset 0 -1px 0 rgba(15, 92, 76, 0.1),
         var(--shadow-lift);
     }
   }
@@ -153,23 +153,23 @@ body {
   .card3d-dark {
     position: relative;
     background:
-      radial-gradient(120% 90% at 15% 0%, rgba(93, 193, 185, 0.45), transparent 55%),
-      linear-gradient(160deg, var(--hover) 0%, var(--primary) 46%, var(--ink) 118%);
-    border: 1px solid rgba(93, 193, 185, 0.5);
+      radial-gradient(120% 90% at 15% 0%, rgba(121, 209, 167, 0.35), transparent 55%),
+      linear-gradient(160deg, var(--hover) 0%, #0B4539 48%, var(--ink) 118%);
+    border: 1px solid rgba(121, 209, 167, 0.45);
     border-radius: 1.5rem;
     box-shadow:
-      inset 0 1px 0 rgba(213, 255, 255, 0.55),
-      inset 0 -10px 24px rgba(10, 37, 36, 0.35),
-      0 6px 0 rgba(10, 37, 36, 0.55),
-      0 36px 64px -24px rgba(0, 89, 84, 0.65);
+      inset 0 1px 0 rgba(228, 246, 238, 0.4),
+      inset 0 -10px 24px rgba(7, 46, 38, 0.35),
+      0 6px 0 rgba(7, 46, 38, 0.55),
+      0 36px 64px -24px rgba(11, 69, 57, 0.65);
   }
 
   /* Extruded mint icon tile (see IconTile in components/ui.tsx). */
   .tile3d {
     background:
       radial-gradient(110% 110% at 25% 12%, rgba(255, 255, 255, 0.95), transparent 55%),
-      linear-gradient(150deg, var(--mint) 0%, rgba(93, 193, 185, 0.55) 58%, var(--aqua) 115%);
-    border: 1px solid rgba(93, 193, 185, 0.55);
+      linear-gradient(150deg, var(--mint) 0%, rgba(147, 196, 184, 0.55) 58%, var(--aqua) 115%);
+    border: 1px solid rgba(147, 196, 184, 0.65);
     box-shadow: var(--shadow-tile);
   }
 
@@ -179,26 +179,26 @@ body {
     box-shadow:
       0 0 0 1px var(--borderline),
       0 0 0 5px rgba(255, 255, 255, 0.9),
-      0 0 0 6px rgba(93, 193, 185, 0.45),
+      0 0 0 6px rgba(121, 209, 167, 0.45),
       var(--shadow-depth);
   }
   .ring-3d-dark {
     box-shadow:
-      0 0 0 1px rgba(93, 193, 185, 0.55),
-      0 0 0 6px rgba(93, 193, 185, 0.14),
-      0 0 60px -10px rgba(93, 193, 185, 0.65);
+      0 0 0 1px rgba(121, 209, 167, 0.55),
+      0 0 0 6px rgba(121, 209, 167, 0.14),
+      0 0 60px -10px rgba(121, 209, 167, 0.65);
   }
 
   /* Browser / device frame for real product screenshots. */
   .screen-frame {
-    background: linear-gradient(180deg, #ffffff, var(--ice));
+    background: linear-gradient(180deg, #FFFFFF, var(--ice));
     border: 1px solid var(--borderline);
     border-radius: 1.25rem;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 1),
-      0 2px 4px rgba(10, 37, 36, 0.06),
-      0 40px 80px -32px rgba(0, 89, 84, 0.45),
-      0 80px 120px -60px rgba(10, 37, 36, 0.35);
+      0 2px 4px rgba(7, 46, 38, 0.06),
+      0 40px 80px -32px rgba(11, 69, 57, 0.4),
+      0 80px 120px -60px rgba(7, 46, 38, 0.35);
     overflow: hidden;
   }
 
@@ -208,36 +208,36 @@ body {
   .mesh {
     background-color: var(--canvas);
     background-image:
-      radial-gradient(56rem 34rem at 12% -10%, rgba(213, 255, 255, 0.95), transparent 62%),
-      radial-gradient(44rem 30rem at 92% 4%, rgba(93, 193, 185, 0.34), transparent 60%),
-      radial-gradient(38rem 28rem at 68% 108%, rgba(51, 139, 133, 0.2), transparent 62%),
-      radial-gradient(28rem 22rem at 4% 92%, rgba(93, 193, 185, 0.18), transparent 65%),
-      linear-gradient(180deg, var(--ice) 0%, var(--canvas) 46%, #ffffff 100%);
+      radial-gradient(56rem 34rem at 12% -10%, rgba(228, 246, 238, 0.95), transparent 62%),
+      radial-gradient(44rem 30rem at 92% 4%, rgba(121, 209, 167, 0.22), transparent 60%),
+      radial-gradient(38rem 28rem at 68% 108%, rgba(147, 196, 184, 0.22), transparent 62%),
+      radial-gradient(28rem 22rem at 4% 92%, rgba(121, 209, 167, 0.15), transparent 65%),
+      linear-gradient(180deg, var(--ice) 0%, var(--canvas) 48%, #FFFFFF 100%);
   }
 
   /* Deep teal theatre for dark sections and the footer. */
   .mesh-dark {
     background-color: var(--ink);
     background-image:
-      radial-gradient(52rem 32rem at 8% -12%, rgba(93, 193, 185, 0.42), transparent 60%),
-      radial-gradient(44rem 30rem at 96% 0%, rgba(51, 139, 133, 0.5), transparent 62%),
-      radial-gradient(40rem 30rem at 55% 118%, rgba(0, 89, 84, 0.85), transparent 65%),
-      linear-gradient(165deg, var(--primary) 0%, var(--ink) 52%, var(--ink) 100%);
+      radial-gradient(52rem 32rem at 8% -12%, rgba(121, 209, 167, 0.24), transparent 60%),
+      radial-gradient(44rem 30rem at 96% 0%, rgba(15, 117, 76, 0.35), transparent 62%),
+      radial-gradient(40rem 30rem at 55% 118%, rgba(10, 77, 49, 0.65), transparent 65%),
+      linear-gradient(165deg, #0B4539 0%, #072E26 55%, #072E26 100%);
   }
 
   /* Faint clinical grid, faded out at the edges with a mask. */
   .grid-lines {
     background-image:
-      linear-gradient(rgba(0, 89, 84, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 89, 84, 0.07) 1px, transparent 1px);
+      linear-gradient(rgba(15, 92, 76, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 92, 76, 0.08) 1px, transparent 1px);
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(75% 70% at 50% 35%, #000 30%, transparent 100%);
     mask-image: radial-gradient(75% 70% at 50% 35%, #000 30%, transparent 100%);
   }
   .grid-lines-dark {
     background-image:
-      linear-gradient(rgba(213, 255, 255, 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(213, 255, 255, 0.07) 1px, transparent 1px);
+      linear-gradient(rgba(228, 246, 238, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(228, 246, 238, 0.07) 1px, transparent 1px);
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(78% 72% at 50% 30%, #000 25%, transparent 100%);
     mask-image: radial-gradient(78% 72% at 50% 30%, #000 25%, transparent 100%);
@@ -245,7 +245,7 @@ body {
 
   /* Monitor-style dot field. */
   .dot-field {
-    background-image: radial-gradient(rgba(0, 89, 84, 0.16) 1.2px, transparent 1.2px);
+    background-image: radial-gradient(rgba(15, 92, 76, 0.16) 1.2px, transparent 1.2px);
     background-size: 22px 22px;
   }
 
@@ -255,34 +255,34 @@ body {
   .btn-3d {
     position: relative;
     isolation: isolate;
-    background: linear-gradient(180deg, var(--hover) 0%, var(--primary) 52%, var(--primary) 100%);
-    color: #ffffff;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--primary) 52%, var(--hover) 100%);
+    color: #FFFFFF;
     box-shadow:
-      inset 0 1px 0 rgba(213, 255, 255, 0.55),
-      inset 0 -2px 0 rgba(10, 37, 36, 0.35),
-      0 5px 0 rgba(10, 37, 36, 0.55),
-      0 20px 36px -14px rgba(0, 89, 84, 0.7);
+      inset 0 1px 0 rgba(228, 246, 238, 0.45),
+      inset 0 -2px 0 rgba(7, 46, 38, 0.35),
+      0 5px 0 rgba(11, 69, 57, 0.65),
+      0 20px 36px -14px rgba(15, 92, 76, 0.65);
     transition:
       transform 0.18s var(--ease-out-expo),
       box-shadow 0.18s var(--ease-out-expo),
-      filter 0.18s ease;
+      background 0.18s ease;
   }
   .btn-3d:hover {
-    filter: brightness(1.08);
+    background: linear-gradient(180deg, var(--hover) 0%, var(--hover) 100%);
     transform: translateY(-2px);
     box-shadow:
-      inset 0 1px 0 rgba(213, 255, 255, 0.6),
-      inset 0 -2px 0 rgba(10, 37, 36, 0.35),
-      0 7px 0 rgba(10, 37, 36, 0.55),
-      0 28px 44px -14px rgba(0, 89, 84, 0.75);
+      inset 0 1px 0 rgba(228, 246, 238, 0.5),
+      inset 0 -2px 0 rgba(7, 46, 38, 0.35),
+      0 7px 0 rgba(7, 46, 38, 0.65),
+      0 28px 44px -14px rgba(11, 69, 57, 0.72);
   }
   .btn-3d:active {
     transform: translateY(3px);
     box-shadow:
-      inset 0 1px 0 rgba(213, 255, 255, 0.4),
-      inset 0 -1px 0 rgba(10, 37, 36, 0.35),
-      0 2px 0 rgba(10, 37, 36, 0.55),
-      0 12px 22px -12px rgba(0, 89, 84, 0.7);
+      inset 0 1px 0 rgba(228, 246, 238, 0.35),
+      inset 0 -1px 0 rgba(7, 46, 38, 0.35),
+      0 2px 0 rgba(7, 46, 38, 0.6),
+      0 12px 22px -12px rgba(11, 69, 57, 0.65);
   }
 
   /* A single sweep of light across a button on hover.
@@ -300,7 +300,7 @@ body {
     background: linear-gradient(
       105deg,
       transparent 38%,
-      rgba(213, 255, 255, 0.55) 50%,
+      rgba(228, 246, 238, 0.55) 50%,
       transparent 62%
     );
     transform: translateX(-130%) skewX(-12deg);
@@ -312,14 +312,14 @@ body {
   }
 
   .text-gradient {
-    background: linear-gradient(96deg, var(--primary) 0%, var(--hover) 48%, var(--aqua) 100%);
+    background: linear-gradient(96deg, #0B4539 0%, #0F754C 48%, #16A36B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   /* For dark sections, where primary would disappear. */
   .text-gradient-light {
-    background: linear-gradient(96deg, #ffffff 0%, var(--mint) 42%, var(--aqua) 100%);
+    background: linear-gradient(96deg, #FFFFFF 0%, var(--mint) 42%, var(--aqua) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -331,10 +331,10 @@ body {
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(93, 193, 185, 0.9) 50%,
+      rgba(121, 209, 167, 0.9) 50%,
       transparent
     );
-    box-shadow: 0 0 18px rgba(93, 193, 185, 0.8);
+    box-shadow: 0 0 18px rgba(121, 209, 167, 0.75);
   }
 }
 
@@ -353,7 +353,7 @@ body {
   }
   /* Ground shadow for floating screenshots / tiles. */
   .floor-shadow {
-    background: radial-gradient(50% 50% at 50% 50%, rgba(0, 89, 84, 0.42), transparent 70%);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(11, 69, 57, 0.38), transparent 70%);
     filter: blur(14px);
   }
   .no-scrollbar {
@@ -374,13 +374,13 @@ body {
   stroke-dasharray: 26 74;
   stroke-dashoffset: 100;
   animation: ecg-travel 3.2s linear infinite;
-  filter: drop-shadow(0 0 5px rgba(93, 193, 185, 0.95));
+  filter: drop-shadow(0 0 5px rgba(121, 209, 167, 0.95));
 }
 .ecg-path-fast {
   stroke-dasharray: 22 78;
   stroke-dashoffset: 100;
   animation: ecg-travel 2.1s linear infinite;
-  filter: drop-shadow(0 0 4px rgba(213, 255, 255, 0.95));
+  filter: drop-shadow(0 0 4px rgba(228, 246, 238, 0.95));
 }
 @keyframes ecg-travel {
   to {
@@ -463,9 +463,9 @@ body {
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(93, 193, 185, 0.75) 70deg,
+    rgba(121, 209, 167, 0.75) 70deg,
     transparent 150deg,
-    rgba(213, 255, 255, 0.9) 230deg,
+    rgba(228, 246, 238, 0.9) 230deg,
     transparent 310deg
   );
   animation: halo-spin 14s linear infinite;

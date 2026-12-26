@@ -26,7 +26,7 @@ import {
 import { EcgLine, Reveal } from "@/components/ui";
 import { siteConfig } from "@/lib/site-config";
 
-const PLAN_OPTIONS = ["Standard", "Pro", "Premium", "Not sure"] as const;
+const PLAN_OPTIONS = ["Standard", "Pro", "Premium"] as const;
 type PlanOption = (typeof PLAN_OPTIONS)[number];
 
 type Fields = {
@@ -40,7 +40,7 @@ type Fields = {
 type Errors = Partial<Record<"name" | "hospital" | "email" | "phone", string>>;
 
 const inputCls =
-  "w-full rounded-2xl border border-borderline bg-white/90 px-4 py-3.5 text-[15px] text-ink shadow-[inset_0_2px_6px_rgba(0,89,84,0.06)] outline-none transition placeholder:text-muted/55 hover:border-aqua/70 focus:border-hover focus:ring-4 focus:ring-aqua/25";
+  "w-full rounded-2xl border border-borderline bg-white/95 px-4 py-3 text-[15px] text-ink shadow-[inset_0_2px_6px_rgba(15,92,76,0.06)] outline-none transition placeholder:text-muted placeholder:opacity-100 hover:border-aqua/80 focus:border-hover focus:ring-4 focus:ring-aqua/25";
 const labelCls = "mb-1.5 block text-[13px] font-bold tracking-wide text-ink";
 
 function validate(f: Fields): Errors {
@@ -77,7 +77,7 @@ function DemoFormInner() {
   const searchParams = useSearchParams();
   const initialPlan = useMemo<PlanOption>(() => {
     const p = (searchParams.get("plan") ?? "").toLowerCase();
-    return PLAN_OPTIONS.find((o) => o.toLowerCase() === p) ?? "Not sure";
+    return PLAN_OPTIONS.find((o) => o.toLowerCase() === p) ?? "Standard";
   }, [searchParams]);
 
   const [fields, setFields] = useState<Fields>({
@@ -168,7 +168,7 @@ function DemoFormInner() {
   ].filter((c) => String(c.value).trim().length > 0); // e.g. WhatsApp hidden until a number is set in config
 
   return (
-    <section id="demo" className="mesh relative overflow-hidden bg-canvas py-24 sm:py-32">
+    <section id="demo" className="mesh relative overflow-hidden bg-canvas py-10 sm:py-14">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute -top-24 right-0 h-96 w-96 rounded-full bg-mint/70 blur-3xl" />
         <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
@@ -251,7 +251,7 @@ function DemoFormInner() {
                       Your enquiry has been emailed to {siteConfig.demoEmail}. Our team will
                       contact you to schedule the walkthrough. A copy of what you sent is below.
                     </p>
-                    <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-borderline bg-ice/80 p-5 font-sans text-sm leading-relaxed text-ink shadow-[inset_0_2px_8px_rgba(0,89,84,0.07)]">
+                    <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-borderline bg-ice/80 p-5 font-sans text-sm leading-relaxed text-ink shadow-[inset_0_2px_8px_rgba(15,92,76,0.07)]">
                       {summary}
                     </pre>
                     <div className="mt-6 flex flex-wrap gap-3">
@@ -356,7 +356,7 @@ function DemoFormInner() {
 
                     <div className="mt-5">
                       <span className={labelCls} id="demo-plan-label">Plan you are considering</span>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-labelledby="demo-plan-label">
+                      <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-labelledby="demo-plan-label">
                         {PLAN_OPTIONS.map((p) => (
                           <button
                             key={p}

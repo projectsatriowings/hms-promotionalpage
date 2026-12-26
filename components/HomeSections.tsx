@@ -118,7 +118,7 @@ const departments = [
 
 export function About() {
   return (
-    <section id="about" className="relative scroll-mt-24 overflow-hidden bg-canvas py-24 lg:py-32">
+    <section id="about" className="relative scroll-mt-24 overflow-hidden bg-canvas py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-mint/80 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-aqua/15 blur-3xl" />
 
@@ -130,10 +130,10 @@ export function About() {
         />
 
         {/* Three portals as editorial split rows — one record, read top to bottom */}
-        <div className="mt-16 border-t border-borderline">
+        <div className="mt-8 border-t border-borderline">
           {portals.map((portal, index) => (
             <Reveal key={portal.name} delay={index * 0.08}>
-              <article className="group relative grid gap-7 border-b border-borderline py-10 transition-colors duration-500 hover:bg-white/70 sm:px-6 lg:grid-cols-[6.5rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:py-12 lg:px-8">
+              <article className="group relative grid gap-5 border-b border-borderline py-6 transition-colors duration-500 hover:bg-white/70 sm:px-6 lg:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:py-8 lg:px-8">
                 {/* Accent that wakes up on hover */}
                 <span
                   aria-hidden
@@ -265,11 +265,11 @@ export function Journey() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="journey" className="mesh-dark relative scroll-mt-24 overflow-hidden py-24 lg:py-32">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-96 w-[60rem] -translate-x-1/2 rounded-full bg-aqua/15 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -left-32 bottom-24 h-80 w-80 rounded-full bg-hover/20 blur-3xl" />
+    <section id="journey" className="mesh-dark relative scroll-mt-24 overflow-hidden py-10 lg:py-14">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-80 w-[56rem] -translate-x-1/2 rounded-full bg-aqua/15 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -left-32 bottom-20 h-72 w-72 rounded-full bg-hover/20 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
         <SectionHead
           dark
           eyebrow="End-to-end patient journey"
@@ -277,85 +277,74 @@ export function Journey() {
           sub="Seven connected steps. The patient is registered once — every department after that works from the same live record."
         />
 
-        <div className="relative mt-20">
-          {/* Glowing ECG spine */}
+        <div className="relative mt-8">
+          {/* Glowing ECG spine — single left spine eliminates empty timeline halves */}
           <div
             aria-hidden
-            className="absolute bottom-6 left-6 top-2 w-14 -translate-x-1/2 lg:left-1/2 lg:w-24"
+            className="absolute bottom-5 left-5 top-2 w-10 -translate-x-1/2 sm:left-6 sm:w-12"
           >
             <svg viewBox="0 0 100 1400" preserveAspectRatio="none" className="h-full w-full overflow-visible">
-              <path d={ECG_SPINE} fill="none" stroke="rgba(93,193,185,.18)" strokeWidth="5" vectorEffect="non-scaling-stroke" />
+              <path d={ECG_SPINE} fill="none" stroke="rgba(121,209,167,.18)" strokeWidth="5" vectorEffect="non-scaling-stroke" />
               <motion.path
                 d={ECG_SPINE}
                 fill="none"
-                stroke="#5dc1b9"
+                stroke="#79D1A7"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
                 pathLength={1}
                 strokeDasharray={1}
-                style={{ filter: 'drop-shadow(0 0 8px rgba(93,193,185,.95))' }}
+                style={{ filter: 'drop-shadow(0 0 8px rgba(121,209,167,.95))' }}
                 initial={reduceMotion ? false : { strokeDashoffset: 1 }}
                 whileInView={{ strokeDashoffset: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 2.6, ease: 'easeInOut' }}
+                transition={{ duration: 2.2, ease: 'easeInOut' }}
               />
             </svg>
           </div>
 
-          <ol className="space-y-10 lg:space-y-4">
-            {journey.map((step, index) => {
-              const left = index % 2 === 0;
-              return (
-                <li key={step.title} className="relative lg:grid lg:grid-cols-2 lg:gap-24">
-                  {/* Raised numbered node, sitting on the trace */}
-                  <span
-                    aria-hidden
-                    className="absolute left-6 top-8 z-10 -translate-x-1/2 lg:left-1/2 lg:top-1/2 lg:-translate-y-1/2"
-                  >
-                    <span className="absolute inset-0 -m-2 animate-ping rounded-full bg-aqua/25" />
-                    <span className="relative grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-mint via-aqua to-primary font-display text-base font-extrabold text-ink shadow-glow ring-4 ring-ink/40 lg:h-14 lg:w-14 lg:text-lg">
-                      {index + 1}
-                    </span>
+          <ol className="space-y-4">
+            {journey.map((step, index) => (
+              <li key={step.title} className="relative">
+                {/* Raised numbered node, sitting on the trace */}
+                <span
+                  aria-hidden
+                  className="absolute left-5 top-6 z-10 -translate-x-1/2 sm:left-6 sm:top-1/2 sm:-translate-y-1/2"
+                >
+                  <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-aqua/25" />
+                  <span className="relative grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-mint via-aqua to-primary font-display text-sm font-extrabold text-ink shadow-glow ring-4 ring-ink/40 sm:h-11 sm:w-11 sm:text-base">
+                    {index + 1}
                   </span>
+                </span>
 
-                  <Reveal
-                    delay={0.05}
-                    className={`pl-16 sm:pl-20 lg:pl-0 ${left ? 'lg:col-start-1' : 'lg:col-start-2'}`}
-                  >
-                    <article
-                      className={`group relative overflow-hidden rounded-[1.6rem] border border-mint/15 bg-white/[0.06] p-6 shadow-depth backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1.5 sm:p-7 ${
-                        left ? 'lg:mr-2' : 'lg:ml-2'
-                      }`}
-                    >
-                      <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-aqua/80 to-transparent" />
-                      <div
-                        aria-hidden
-                        className="pointer-events-none absolute -top-16 h-36 w-36 rounded-full bg-aqua/20 blur-3xl transition-opacity duration-500 group-hover:opacity-100 lg:opacity-60"
-                        style={left ? { right: '-2rem' } : { left: '-2rem' }}
-                      />
-                      <div className="relative flex items-start gap-4">
-                        <IconTile icon={step.icon} className="shrink-0" />
-                        <div>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-aqua">
-                            Step {String(index + 1).padStart(2, '0')}
+                <Reveal delay={0.04} className="pl-12 sm:pl-16">
+                  <article className="group relative overflow-hidden rounded-[1.4rem] border border-mint/15 bg-white/[0.06] p-4 shadow-depth backdrop-blur-xl transition-transform duration-500 hover:-translate-y-1 sm:p-5">
+                    <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-aqua/80 to-transparent" />
+                    <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+                      <IconTile icon={step.icon} className="shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <div>
+                            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-aqua">
+                              Step {String(index + 1).padStart(2, '0')}
+                            </p>
+                            <h3 className="mt-0.5 font-display text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
+                              {step.title}
+                            </h3>
+                          </div>
+                          <p className="inline-flex items-center gap-1.5 rounded-full border border-aqua/30 bg-aqua/10 px-2.5 py-1 text-[11px] font-semibold text-mint">
+                            <BadgeCheck className="h-3 w-3 shrink-0 text-aqua" aria-hidden />
+                            {step.detail}
                           </p>
-                          <h3 className="mt-1.5 font-display text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
-                            {step.title}
-                          </h3>
                         </div>
+                        <p className="mt-2 text-sm leading-relaxed text-mint/85">{step.copy}</p>
                       </div>
-                      <p className="relative mt-4 text-sm leading-relaxed text-mint/80">{step.copy}</p>
-                      <p className="relative mt-5 inline-flex items-center gap-2 rounded-full border border-aqua/30 bg-aqua/10 px-3 py-1.5 text-xs font-semibold text-mint">
-                        <BadgeCheck className="h-3.5 w-3.5 text-aqua" aria-hidden />
-                        {step.detail}
-                      </p>
-                    </article>
-                  </Reveal>
-                </li>
-              );
-            })}
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
           </ol>
         </div>
       </div>
@@ -515,7 +504,7 @@ export function Modules() {
   const group = moduleGroups[active];
 
   return (
-    <section id="features" className="mesh relative scroll-mt-24 overflow-hidden py-24 lg:py-32">
+    <section id="features" className="mesh relative scroll-mt-24 overflow-hidden py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute -top-24 left-1/3 h-80 w-[42rem] rounded-full bg-aqua/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -525,7 +514,7 @@ export function Modules() {
           sub="Select a group to see exactly what is inside it — the complete functional list, from the queue board to DPDP privacy rights."
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-[21rem_1fr] lg:gap-8">
+        <div className="mt-8 grid gap-6 lg:grid-cols-[21rem_1fr] lg:gap-8">
           {/* Tab rail: a raised slab on desktop, a scroll strip on mobile */}
           <div
             role="tablist"
@@ -549,7 +538,7 @@ export function Modules() {
                   className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:w-full lg:shrink ${
                     selected
                       ? 'bg-gradient-to-br from-hover to-primary text-white shadow-glow lg:translate-x-1'
-                      : 'border border-borderline bg-white/80 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_6px_16px_-10px_rgba(0,89,84,.4)] hover:-translate-y-0.5 hover:border-aqua lg:border-transparent lg:bg-transparent lg:shadow-none lg:hover:bg-ice'
+                      : 'border border-borderline bg-white/80 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_6px_16px_-10px_rgba(15,92,76,.4)] hover:-translate-y-0.5 hover:border-aqua lg:border-transparent lg:bg-transparent lg:shadow-none lg:hover:bg-ice'
                   }`}
                 >
                   {selected && (
@@ -736,7 +725,7 @@ export function Roles() {
   const role = roles[active];
 
   return (
-    <section id="roles" className="relative scroll-mt-24 overflow-hidden bg-canvas py-24 lg:py-32">
+    <section id="roles" className="relative scroll-mt-24 overflow-hidden bg-canvas py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute -right-32 top-32 h-96 w-96 rounded-full bg-mint/80 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-aqua/15 blur-3xl" />
 
@@ -747,7 +736,7 @@ export function Roles() {
           sub="The software adjusts itself to each person’s role and branch. Choose a role to see their workspace — seven carry the real screen from the product."
         />
 
-        <div className="mt-16 grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[22rem_minmax(0,1fr)]">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[22rem_minmax(0,1fr)]">
           {/* Role index: divided rows on desktop, a scroll strip on mobile */}
           <div
             role="tablist"
@@ -954,7 +943,7 @@ const safeguards: { icon: LucideIcon; title: string; copy: string }[] = [
 
 export function Safeguards() {
   return (
-    <section id="safeguards" className="mesh-dark relative scroll-mt-24 overflow-hidden py-24 lg:py-32">
+    <section id="safeguards" className="mesh-dark relative scroll-mt-24 overflow-hidden py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-hover/20 blur-3xl" />
@@ -968,12 +957,12 @@ export function Safeguards() {
           sub="Financial and clinical controls are enforced by the system itself — they do not depend on someone remembering a rule at the end of a long shift."
         />
 
-        <div className="mt-16 border-t border-mint/15">
+        <div className="mt-8 border-t border-mint/15">
           {safeguards.map((item, index) => {
             const Icon = item.icon;
             return (
               <Reveal key={item.title} delay={(index % 4) * 0.06}>
-                <div className="group relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-mint/15 px-2 py-6 transition-colors duration-500 hover:bg-white/[0.045] sm:grid-cols-[3rem_minmax(0,4fr)_minmax(0,6fr)_1.75rem] sm:items-center sm:gap-x-7 sm:px-5">
+                <div className="group relative grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-mint/15 px-2 py-4 transition-colors duration-500 hover:bg-white/[0.045] sm:grid-cols-[3rem_minmax(0,4fr)_minmax(0,6fr)_1.75rem] sm:items-center sm:gap-x-7 sm:px-5">
                   <span
                     aria-hidden
                     className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-mint via-aqua to-hover transition-transform duration-500 group-hover:scale-y-100"

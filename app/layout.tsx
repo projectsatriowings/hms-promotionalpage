@@ -85,12 +85,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#005954",
+  themeColor: "#0B4539",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         className={`${sora.variable} ${inter.variable} bg-canvas font-sans text-ink antialiased`}
       >

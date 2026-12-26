@@ -134,7 +134,7 @@ export function SectionHead({
         className={`inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.22em] ${
           dark
             ? "glass-dark text-mint"
-            : "border border-borderline bg-white/80 text-primary shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_20px_-10px_rgba(0,89,84,0.45)]"
+            : "border border-borderline bg-white/80 text-muted shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_20px_-10px_rgba(15,92,76,0.4)]"
         }`}
       >
         <span
@@ -234,7 +234,7 @@ export function IconTile({
       <span
         className={`absolute inset-x-0 bottom-[5px] top-0 overflow-hidden rounded-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:-rotate-3 ${
           dark
-            ? "border border-aqua/50 bg-[radial-gradient(110%_110%_at_25%_10%,rgba(213,255,255,0.55),transparent_55%),linear-gradient(150deg,#338b85_0%,#005954_55%,#0A2524_120%)] shadow-tile"
+            ? "border border-aqua/50 bg-[radial-gradient(110%_110%_at_25%_10%,rgba(228,246,238,0.5),transparent_55%),linear-gradient(150deg,#0F754C_0%,#0B4539_55%,#072E26_120%)] shadow-tile"
             : "tile3d"
         }`}
       >
@@ -244,7 +244,7 @@ export function IconTile({
         <span
           className={`absolute inset-0 ${
             dark ? "opacity-25" : "opacity-40"
-          } bg-[linear-gradient(rgba(0,89,84,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(0,89,84,0.14)_1px,transparent_1px)] bg-[length:11px_11px]`}
+          } bg-[linear-gradient(rgba(15,92,76,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(15,92,76,0.14)_1px,transparent_1px)] bg-[length:11px_11px]`}
         />
         {/* Specular glint. */}
         <span className="absolute left-2 top-1.5 h-2 w-5 -rotate-12 rounded-full bg-white/90 blur-[2px]" />
@@ -252,8 +252,8 @@ export function IconTile({
           <Icon
             className={`h-6 w-6 ${
               dark
-                ? "text-mint drop-shadow-[0_2px_3px_rgba(10,37,36,0.6)]"
-                : "text-primary drop-shadow-[0_2px_2px_rgba(255,255,255,0.9)]"
+                ? "text-mint drop-shadow-[0_2px_3px_rgba(7,46,38,0.6)]"
+                : "text-muted drop-shadow-[0_2px_2px_rgba(255,255,255,0.9)]"
             }`}
             strokeWidth={1.9}
           />
@@ -298,7 +298,7 @@ export function Tilt({
   });
   const glareX = useMotionValue(50);
   const glareY = useMotionValue(50);
-  const glareBackground = useMotionTemplate`radial-gradient(420px circle at ${glareX}% ${glareY}%, rgba(213,255,255,0.35), transparent 65%)`;
+  const glareBackground = useMotionTemplate`radial-gradient(420px circle at ${glareX}% ${glareY}%, rgba(228,246,238,0.35), transparent 65%)`;
 
   function handleMove(event: MouseEvent<HTMLDivElement>) {
     const el = ref.current;

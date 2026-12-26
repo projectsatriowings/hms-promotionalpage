@@ -17,7 +17,6 @@ import {
   Crown,
   Layers,
   Minus,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { EcgLine, Reveal, SectionHead } from "@/components/ui";
@@ -85,7 +84,7 @@ export default function PricingClient() {
               visible immediately under the compact heading. */}
           <Reveal className="mt-5 flex flex-col items-center">
             <div
-              className="relative flex w-full max-w-md rounded-full border border-borderline bg-white/85 p-2 shadow-[inset_0_2px_10px_rgba(0,89,84,0.14),0_18px_36px_-16px_rgba(0,89,84,0.45)] backdrop-blur sm:max-w-lg"
+              className="relative flex w-full max-w-md rounded-full border border-borderline bg-white/85 p-2 shadow-[inset_0_2px_10px_rgba(15,92,76,0.14),0_18px_36px_-16px_rgba(11,69,57,0.35)] backdrop-blur sm:max-w-lg"
               role="radiogroup"
               aria-label="Billing period"
             >
@@ -230,20 +229,11 @@ export default function PricingClient() {
             })}
           </div>
 
-          <Reveal className="mt-12">
-            <p className="mx-auto flex max-w-2xl items-start justify-center gap-2.5 text-center text-[13px] leading-relaxed text-muted">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-hover" />
-              <span>
-                Placeholder prices — edit them in <code className="rounded-md bg-ice px-1.5 py-0.5 font-semibold text-primary">lib/site-config.ts</code>.
-                Your written quote after the demo reflects your beds, branches and modules.
-              </span>
-            </p>
-          </Reveal>
         </div>
       </section>
 
       {/* ---------- comparison ---------- */}
-      <section className="relative bg-white py-24 sm:py-28">
+      <section className="relative bg-white py-10 sm:py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <SectionHead
             eyebrow="Compare plans"
@@ -279,7 +269,7 @@ export default function PricingClient() {
                       >
                         <th scope="row" className="px-6 py-4 text-sm font-semibold text-ink">{row.feature}</th>
                         <td className="px-4 py-4 text-center"><Cell value={row.standard} /></td>
-                        <td className="bg-ice/80 px-4 py-4 text-center shadow-[inset_1px_0_0_rgba(93,193,185,0.35),inset_-1px_0_0_rgba(93,193,185,0.35)]">
+                        <td className="bg-ice/80 px-4 py-4 text-center shadow-[inset_1px_0_0_rgba(121,209,167,0.35),inset_-1px_0_0_rgba(121,209,167,0.35)]">
                           <Cell value={row.pro} highlight />
                         </td>
                         <td className="px-4 py-4 text-center"><Cell value={row.premium} /></td>
@@ -311,7 +301,7 @@ export default function PricingClient() {
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section className="mesh relative overflow-hidden bg-canvas py-24 sm:py-28">
+      <section className="mesh relative overflow-hidden bg-canvas py-10 sm:py-14">
         <div className="pointer-events-none absolute -right-32 top-0 h-72 w-72 rounded-full bg-mint/80 blur-3xl" aria-hidden />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHead
@@ -325,7 +315,7 @@ export default function PricingClient() {
       </section>
 
       {/* ---------- CTA band ---------- */}
-      <section className="bg-canvas px-5 pb-24 sm:px-8">
+      <section className="bg-canvas px-5 pb-10 sm:px-8">
         <Reveal className="mx-auto max-w-6xl">
           <div className="mesh-dark card3d relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-hover via-primary to-ink px-8 py-14 text-center text-white shadow-glow sm:px-14 sm:py-16">
             <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -345,7 +335,7 @@ export default function PricingClient() {
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3.5">
                 <Link
-                  href="/?plan=Not%20sure#demo"
+                  href="/#demo"
                   className="btn-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-mint to-aqua px-8 py-4 font-display text-sm font-bold text-ink shadow-glow transition hover:-translate-y-0.5"
                 >
                   Book a demo <ArrowRight className="h-4 w-4" />

@@ -49,8 +49,8 @@ export const homeFaqs: FaqItem[] = [
 
 export const pricingFaqs: FaqItem[] = [
   {
-    q: "Are the prices on this page final?",
-    a: "No — the amounts shown are editable placeholders while final pricing is being set (they live in one file, lib/site-config.ts). Your actual quote depends on your hospital's size, branches and modules, and we will confirm it in writing after the demo. Nothing on this page is a price guarantee.",
+    q: "What is included in the plan prices?",
+    a: "Standard, Pro and Premium cover the modules listed for each plan, billed monthly or annually. Your final quote is confirmed in writing after the demo based on your hospital’s beds, branches and any additional modules you need.",
   },
   {
     q: "What is the difference between monthly and yearly?",

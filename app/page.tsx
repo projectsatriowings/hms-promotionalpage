@@ -16,7 +16,7 @@ export default function Home() {
       <Modules />
       <Screens />
       <Safeguards />
-      <section id="faq" className="mesh py-24">
+      <section id="faq" className="mesh py-10 lg:py-12">
         <div className="mx-auto max-w-4xl px-5">
           <SectionHead eyebrow="FAQ" title="Questions hospitals ask us" sub="Straight answers about modules, multi-branch isolation, privacy and getting started." />
           <Reveal><Faq items={homeFaqs} /></Reveal>
