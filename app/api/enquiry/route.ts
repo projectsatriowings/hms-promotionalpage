@@ -13,7 +13,13 @@ import nodemailer from "nodemailer";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PLANS = ["Standard", "Pro", "Premium", "Not sure"] as const;
+const PLANS = [
+  "Clinic Standard",
+  "Clinic Premium",
+  "Hospital Standard",
+  "Hospital Premium",
+  "Custom",
+] as const;
 
 // Simple in-memory rate limit: 5 enquiries per IP per 10 minutes.
 const WINDOW_MS = 10 * 60 * 1000;
@@ -59,19 +65,6 @@ function formatIst(date: Date): string {
   return `${get("day")}/${get("month")}/${get("year")} ${get("hour")}:${get("minute")} ${get("dayPeriod").toUpperCase()} IST`;
 }
 
-function sourcePage(request: Request): string {
-  const referer = request.headers.get("referer");
-  if (referer) {
-    try {
-      const path = new URL(referer).pathname;
-      if (path && path !== "/") return path;
-    } catch {
-      // Fall through to the demo section.
-    }
-  }
-  return "/#demo";
-}
-
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
@@ -90,31 +83,33 @@ export async function POST(request: Request) {
   const email = clean(body.email, 160);
   const phone = clean(body.phone, 32);
   const planRaw = clean(body.plan, 32);
-  const plan = (PLANS as readonly string[]).includes(planRaw) ? planRaw : "Not sure";
+  const plan = (PLANS as readonly string[]).includes(planRaw) ? planRaw : "";
   const message = clean(body.message, 3000);
 
   const digits = phone.replace(/\D/g, "");
   if (
     name.length < 2 ||
     hospital.length < 2 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ||
+    !plan ||
+    (email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) ||
     digits.length < 10 ||
     digits.length > 15
   ) {
     return NextResponse.json(
-      { ok: false, error: "Please check your name, hospital, email and phone." },
+      { ok: false, error: "Please check your name, hospital, phone, email and plan." },
       { status: 400 },
     );
   }
 
-  const host = process.env.SMTP_HOST || "smtp.gmail.com";
+  const host = process.env.SMTP_HOST || "smtp.hostinger.com";
   const portRaw = Number.parseInt(process.env.SMTP_PORT || "465", 10);
   const port = Number.isFinite(portRaw) && portRaw > 0 ? portRaw : 465;
   const secureRaw = (process.env.SMTP_SECURE || "").trim().toLowerCase();
   const secure =
     secureRaw === "true" ? true : secureRaw === "false" ? false : port === 465;
   const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_APP_PASSWORD || process.env.SMTP_PASSWORD;
+  const pass =
+    process.env.SMTP_APP_PASSWORD || process.env.SMTP_PASSWORD || process.env.SMTP_PASS;
   const to = process.env.ENQUIRY_TO_EMAIL || "sales@atriowings.in";
   const from = process.env.SMTP_FROM || user;
   if (!user || !pass) {
@@ -147,10 +142,9 @@ export async function POST(request: Request) {
     ["Customer Name", name],
     ["Hospital / Clinic", hospital],
     ["Mobile Number", phone],
-    ["Email Address", email],
+    ["Email Address", email || "—"],
     ["Plan of Interest", plan],
     ["Message / Demo Focus", message || "—"],
-    ["Source Page", sourcePage(request)],
     ["Enquiry Submission Date and Time", formatIst(new Date())],
   ];
 
@@ -166,13 +160,13 @@ export async function POST(request: Request) {
   const valueHtml = (k: string, v: string): string => {
     const esc = escapeHtml(v).replaceAll("\n", "<br>");
     if (k === "Plan of Interest") {
-      return `<span style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#CDEEE2;border:1px solid #7FB5B2;font-weight:bold;color:#002E2B;">${esc}</span>`;
+      return `<span style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#d5ffff;border:1px solid #5dc1b9;font-weight:bold;color:#005954;">${esc}</span>`;
     }
     if (k === "Mobile Number") {
-      return `<a href="${escapeHtml(telHref)}" style="color:#059669;font-weight:bold;text-decoration:none;">${esc}</a>`;
+      return `<a href="${escapeHtml(telHref)}" style="color:#005954;font-weight:bold;text-decoration:none;">${esc}</a>`;
     }
     if (k === "Email Address") {
-      return `<a href="mailto:${escapeHtml(email)}" style="color:#059669;font-weight:bold;text-decoration:none;word-break:break-all;">${esc}</a>`;
+      return `<a href="mailto:${escapeHtml(email)}" style="color:#005954;font-weight:bold;text-decoration:none;word-break:break-all;">${esc}</a>`;
     }
     if (k === "Customer Name" || k === "Hospital / Clinic") {
       return `<span style="font-weight:bold;">${esc}</span>`;
@@ -184,8 +178,8 @@ export async function POST(request: Request) {
     .map(
       ([k, v], i) => `
                 <tr>
-                  <td class="lbl" style="padding:15px 24px 15px 36px;border-bottom:1px solid #7FB5B2;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;font-weight:bold;letter-spacing:0.2px;color:#005954;vertical-align:top;width:40%;">${escapeHtml(k)}</td>
-                  <td class="val" style="padding:15px 36px 15px 8px;border-bottom:1px solid #7FB5B2;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#002E2B;vertical-align:top;${i === rows.length - 1 ? "white-space:nowrap;" : ""}">${valueHtml(k, v)}</td>
+                  <td class="lbl" style="padding:15px 24px 15px 36px;border-bottom:1px solid #9ce0db;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;font-weight:bold;letter-spacing:0.2px;color:#005954;vertical-align:top;width:40%;">${escapeHtml(k)}</td>
+                  <td class="val" style="padding:15px 36px 15px 8px;border-bottom:1px solid #9ce0db;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#005954;vertical-align:top;${i === rows.length - 1 ? "white-space:nowrap;" : ""}">${valueHtml(k, v)}</td>
                 </tr>`,
     )
     .join("");
@@ -206,20 +200,20 @@ export async function POST(request: Request) {
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background-color:#E6F2F1;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E6F2F1;background-image:linear-gradient(180deg,#E6F2F1 0%,#E6F2F1 55%,#FFFFFF 100%);">
+<body style="margin:0;padding:0;background-color:#d5ffff;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#d5ffff;background-image:linear-gradient(180deg,#d5ffff 0%,#d5ffff 55%,#ffffff 100%);">
     <tr>
       <td class="wrap" align="center" style="padding:36px 16px 40px;">
-        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#FFFFFF;border:1px solid #7FB5B2;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,46,43,0.16);">
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#FFFFFF;border:1px solid #9ce0db;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,89,84,0.16);">
           <tr>
-            <td class="head" style="background-color:#005954;background-image:linear-gradient(120deg,#002E2B 0%,#005954 55%,#00423E 100%);padding:26px 36px 20px;">
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:2.5px;color:#CDEEE2;">NEW ENQUIRY</div>
+            <td class="head" style="background-color:#005954;background-image:linear-gradient(120deg,#005954 0%,#005954 55%,#338b85 100%);padding:26px 36px 20px;">
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:2.5px;color:#5dc1b9;">NEW ENQUIRY</div>
               <div class="title" style="font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:1.3;font-weight:bold;color:#FFFFFF;padding-top:6px;">Atriowings HMS — Demo Request</div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#E6F2F1;padding-top:6px;">Every department. One connected system.</div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#d5ffff;padding-top:6px;">Hospital Management Software for Clinics and Hospitals</div>
             </td>
           </tr>
           <tr>
-            <td style="height:5px;line-height:5px;font-size:0;background-color:#059669;background-image:linear-gradient(90deg,#005954 0%,#059669 35%,#10A37F 50%,#059669 65%,#00423E 100%);">&nbsp;</td>
+            <td style="height:5px;line-height:5px;font-size:0;background-color:#5dc1b9;background-image:linear-gradient(90deg,#005954 0%,#5dc1b9 35%,#d5ffff 50%,#5dc1b9 65%,#338b85 100%);">&nbsp;</td>
           </tr>
           <tr>
             <td style="padding:16px 0 8px;">
@@ -228,10 +222,10 @@ export async function POST(request: Request) {
             </td>
           </tr>
           <tr>
-            <td class="foot" style="padding:18px 36px 26px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#005954;">Sent via the Atriowings HMS website enquiry form.<br>Reply to this email to reach the customer directly.</td>
+            <td class="foot" style="padding:18px 36px 26px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#338b85;">Sent via the Atriowings HMS website enquiry form.<br>Reply to this email to reach the customer directly.</td>
           </tr>
         </table>
-        <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#005954;padding-top:16px;">Atriowings HMS &middot; Enterprise Hospital Management Software</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#338b85;padding-top:16px;">Atriowings HMS &middot; Enterprise Hospital Management Software</div>
       </td>
     </tr>
   </table>
@@ -241,7 +235,7 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: `"Atriowings HMS Website" <${from}>`,
       to,
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject: `Demo request — Atriowings HMS (${plan})`,
       text,
       html,

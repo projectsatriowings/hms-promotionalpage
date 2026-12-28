@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import PricingClient from "@/components/PricingClient";
+import PreviewSite from "@/components/PreviewSite";
 
 export const metadata: Metadata = {
-  title: "Pricing — Atriowings HMS",
-  description: "Standard, Pro and Premium plans for Atriowings HMS hospital management software. Compare OPD, inpatient, diagnostics, pharmacy, billing and multi-hospital modules.",
+  title: "Enterprise HMS — Hospital Management Software",
+  description:
+    "Clinic plans, Hospital plans and a Custom plan for Atriowings HMS hospital management software. GST extra.",
 };
 
 export default function PricingPage() {
-  return <><PricingClient /></>;
+  return <PreviewSite initialPage="pricing" />;
 }
