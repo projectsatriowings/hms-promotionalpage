@@ -85,19 +85,20 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B4539",
+  themeColor: "#002E2B",
+  colorScheme: "only light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" style={{ colorScheme: "only light" }}>
       <body
         className={`${sora.variable} ${inter.variable} bg-canvas font-sans text-ink antialiased`}
       >
         {/* Keyboard visitors can jump straight past the navigation. */}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#059669] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white"
         >
           Skip to content
         </a>

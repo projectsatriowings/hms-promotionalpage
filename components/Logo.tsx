@@ -33,31 +33,31 @@ export function EcgMark({
       className={`relative inline-block shrink-0 overflow-hidden rounded-[30%] ${className}`}
       style={{
         filter:
-          "drop-shadow(0 10px 16px rgba(11,69,57,0.42)) drop-shadow(0 2px 3px rgba(7,46,38,0.28))",
+          "drop-shadow(0 10px 16px rgba(0,46,43,0.42)) drop-shadow(0 2px 3px rgba(0,46,43,0.28))",
       }}
       aria-hidden="true"
     >
       <svg viewBox="0 0 64 64" className="h-full w-full" role="presentation">
         <defs>
           <linearGradient id={`${id}-tile`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#79D1A7" />
-            <stop offset="38%" stopColor="#16A36B" />
-            <stop offset="78%" stopColor="#0F5C4C" />
-            <stop offset="100%" stopColor="#072E26" />
+            <stop offset="0%" stopColor="#10A37F" />
+            <stop offset="38%" stopColor="#059669" />
+            <stop offset="78%" stopColor="#005954" />
+            <stop offset="100%" stopColor="#002E2B" />
           </linearGradient>
           <linearGradient id={`${id}-gloss`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
-            <stop offset="55%" stopColor="#E4F6EE" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#E4F6EE" stopOpacity="0" />
+            <stop offset="55%" stopColor="#E6F2F1" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#E6F2F1" stopOpacity="0" />
           </linearGradient>
           <radialGradient id={`${id}-light`} cx="0.28" cy="0.14" r="0.85">
-            <stop offset="0%" stopColor="#E4F6EE" stopOpacity="0.85" />
-            <stop offset="55%" stopColor="#79D1A7" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#79D1A7" stopOpacity="0" />
+            <stop offset="0%" stopColor="#E6F2F1" stopOpacity="0.8" />
+            <stop offset="55%" stopColor="#7FB5B2" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#7FB5B2" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`${id}-trace`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#79D1A7" />
-            <stop offset="52%" stopColor="#E4F6EE" />
+            <stop offset="0%" stopColor="#CDEEE2" />
+            <stop offset="52%" stopColor="#E6F2F1" />
             <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
           <clipPath id={`${id}-clip`}>
@@ -66,7 +66,7 @@ export function EcgMark({
         </defs>
 
         {/* Extruded base — the thickness under the tile. */}
-        <rect x="1" y="4" width="62" height="59" rx="18" fill="#072E26" />
+        <rect x="1" y="4" width="62" height="59" rx="18" fill="#002E2B" />
         {/* Tile body. */}
         <rect x="1" y="1" width="62" height="60" rx="18" fill={`url(#${id}-tile)`} />
 
@@ -76,7 +76,7 @@ export function EcgMark({
           {/* Wing feathers sweeping out of the top-right corner. */}
           <g
             fill="none"
-            stroke="#E4F6EE"
+            stroke="#E6F2F1"
             strokeLinecap="round"
             opacity="0.5"
           >
@@ -86,7 +86,7 @@ export function EcgMark({
           </g>
 
           {/* Monitor grid, barely there. */}
-          <g stroke="#E4F6EE" strokeWidth="0.6" opacity="0.14">
+          <g stroke="#E6F2F1" strokeWidth="0.6" opacity="0.14">
             <path d="M0 18 H64 M0 36 H64 M0 54 H64" />
             <path d="M16 0 V64 M32 0 V64 M48 0 V64" />
           </g>
@@ -101,7 +101,7 @@ export function EcgMark({
           <path
             d={ECG_PATH}
             fill="none"
-            stroke="#E4F6EE"
+            stroke="#E6F2F1"
             strokeOpacity="0.35"
             strokeWidth="2.6"
             strokeLinecap="round"
@@ -119,7 +119,7 @@ export function EcgMark({
           />
           {/* The glowing dot riding the trace. */}
           <g className="ecg-moving-dot">
-            <circle r="5" fill="#79D1A7" opacity="0.45">
+            <circle r="5" fill="#CDEEE2" opacity="0.45">
               <animateMotion dur="2.1s" repeatCount="indefinite" path={ECG_PATH} />
             </circle>
             <circle r="2.4" fill="#FFFFFF">
@@ -128,7 +128,7 @@ export function EcgMark({
           </g>
 
           {/* Shaded floor of the tile. */}
-          <rect x="0" y="50" width="64" height="14" fill="#072E26" opacity="0.22" />
+          <rect x="0" y="50" width="64" height="14" fill="#002E2B" opacity="0.22" />
         </g>
 
         {/* Lit rim. */}
@@ -139,7 +139,7 @@ export function EcgMark({
           height="58.5"
           rx="17"
           fill="none"
-          stroke="#E4F6EE"
+          stroke="#E6F2F1"
           strokeOpacity="0.65"
           strokeWidth="1.5"
         />

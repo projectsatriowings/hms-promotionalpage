@@ -265,7 +265,7 @@ export function Journey() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="journey" className="mesh-dark relative scroll-mt-24 overflow-hidden py-10 lg:py-14">
+    <section id="journey" className="mesh-dark relative scroll-mt-24 overflow-hidden bg-ink py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-80 w-[56rem] -translate-x-1/2 rounded-full bg-aqua/15 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-32 bottom-20 h-72 w-72 rounded-full bg-hover/20 blur-3xl" />
 
@@ -284,18 +284,18 @@ export function Journey() {
             className="absolute bottom-5 left-5 top-2 w-10 -translate-x-1/2 sm:left-6 sm:w-12"
           >
             <svg viewBox="0 0 100 1400" preserveAspectRatio="none" className="h-full w-full overflow-visible">
-              <path d={ECG_SPINE} fill="none" stroke="rgba(121,209,167,.18)" strokeWidth="5" vectorEffect="non-scaling-stroke" />
+              <path d={ECG_SPINE} fill="none" stroke="rgba(127,181,178,.22)" strokeWidth="5" vectorEffect="non-scaling-stroke" />
               <motion.path
                 d={ECG_SPINE}
                 fill="none"
-                stroke="#79D1A7"
+                stroke="#7FB5B2"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 vectorEffect="non-scaling-stroke"
                 pathLength={1}
                 strokeDasharray={1}
-                style={{ filter: 'drop-shadow(0 0 8px rgba(121,209,167,.95))' }}
+                style={{ filter: 'drop-shadow(0 0 8px rgba(127,181,178,.9))' }}
                 initial={reduceMotion ? false : { strokeDashoffset: 1 }}
                 whileInView={{ strokeDashoffset: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
@@ -313,7 +313,7 @@ export function Journey() {
                   className="absolute left-5 top-6 z-10 -translate-x-1/2 sm:left-6 sm:top-1/2 sm:-translate-y-1/2"
                 >
                   <span className="absolute inset-0 -m-1.5 animate-ping rounded-full bg-aqua/25" />
-                  <span className="relative grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-mint via-aqua to-primary font-display text-sm font-extrabold text-ink shadow-glow ring-4 ring-ink/40 sm:h-11 sm:w-11 sm:text-base">
+                  <span className="relative grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#10A37F] to-[#059669] font-display text-sm font-extrabold text-white shadow-glow ring-4 ring-ink/40 sm:h-11 sm:w-11 sm:text-base">
                     {index + 1}
                   </span>
                 </span>
@@ -504,7 +504,7 @@ export function Modules() {
   const group = moduleGroups[active];
 
   return (
-    <section id="features" className="mesh relative scroll-mt-24 overflow-hidden py-10 lg:py-14">
+    <section id="features" className="mesh relative scroll-mt-24 overflow-hidden bg-canvas py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute -top-24 left-1/3 h-80 w-[42rem] rounded-full bg-aqua/20 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -537,8 +537,8 @@ export function Modules() {
                   onClick={() => setActive(index)}
                   className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-2xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:w-full lg:shrink ${
                     selected
-                      ? 'bg-gradient-to-br from-hover to-primary text-white shadow-glow lg:translate-x-1'
-                      : 'border border-borderline bg-white/80 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_6px_16px_-10px_rgba(15,92,76,.4)] hover:-translate-y-0.5 hover:border-aqua lg:border-transparent lg:bg-transparent lg:shadow-none lg:hover:bg-ice'
+                      ? 'bg-gradient-to-r from-[#059669] to-[#10A37F] text-white shadow-glow lg:translate-x-1'
+                      : 'border border-borderline bg-white/80 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_6px_16px_-10px_rgba(0,89,84,.35)] hover:-translate-y-0.5 hover:border-aqua lg:border-transparent lg:bg-transparent lg:shadow-none lg:hover:bg-ice'
                   }`}
                 >
                   {selected && (
@@ -943,7 +943,7 @@ const safeguards: { icon: LucideIcon; title: string; copy: string }[] = [
 
 export function Safeguards() {
   return (
-    <section id="safeguards" className="mesh-dark relative scroll-mt-24 overflow-hidden py-10 lg:py-14">
+    <section id="safeguards" className="mesh-dark relative scroll-mt-24 overflow-hidden bg-ink py-10 lg:py-14">
       <div aria-hidden className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-aqua to-transparent" />
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-aqua/20 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-hover/20 blur-3xl" />
@@ -967,7 +967,7 @@ export function Safeguards() {
                     aria-hidden
                     className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-mint via-aqua to-hover transition-transform duration-500 group-hover:scale-y-100"
                   />
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-mint via-aqua to-hover text-ink shadow-tile sm:h-12 sm:w-12">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#10A37F] to-[#059669] text-white shadow-tile sm:h-12 sm:w-12">
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="flex min-w-0 items-baseline gap-3 font-display text-base font-bold leading-snug text-white sm:text-lg">

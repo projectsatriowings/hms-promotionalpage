@@ -63,7 +63,7 @@ export default function Footer() {
   const telHref = `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`;
 
   return (
-    <footer className="mesh-dark relative overflow-hidden text-white">
+    <footer className="mesh-dark relative overflow-hidden bg-ink text-white">
       {/* Clinical grid + breathing light behind everything. */}
       <div className="grid-lines-dark pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
@@ -91,7 +91,7 @@ export default function Footer() {
             </p>
             <Link
               href="/#demo"
-              className="btn-shine group mt-7 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#E4F6EE,#79D1A7)] px-5 py-3 text-sm font-bold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,1),0_5px_0_rgba(11,69,57,0.9),0_22px_40px_-14px_rgba(121,209,167,0.85)] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0.5"
+              className="btn-shine group mt-7 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#10A37F,#059669)] px-5 py-3 text-sm font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_5px_0_rgba(0,46,43,0.9),0_22px_40px_-14px_rgba(16,163,127,0.65)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[linear-gradient(180deg,#059669,#005954)] active:translate-y-0.5"
             >
               <span className="relative z-[2]">Book a Demo</span>
               <ArrowRight

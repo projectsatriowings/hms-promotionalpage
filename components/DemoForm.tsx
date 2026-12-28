@@ -40,7 +40,7 @@ type Fields = {
 type Errors = Partial<Record<"name" | "hospital" | "email" | "phone", string>>;
 
 const inputCls =
-  "w-full rounded-2xl border border-borderline bg-white/95 px-4 py-3 text-[15px] text-ink shadow-[inset_0_2px_6px_rgba(15,92,76,0.06)] outline-none transition placeholder:text-muted placeholder:opacity-100 hover:border-aqua/80 focus:border-hover focus:ring-4 focus:ring-aqua/25";
+  "w-full rounded-2xl border border-borderline bg-white/95 px-4 py-3 text-[15px] text-ink shadow-[inset_0_2px_6px_rgba(0,89,84,0.06)] outline-none transition placeholder:text-muted placeholder:opacity-100 hover:border-aqua/80 focus:border-hover focus:ring-4 focus:ring-aqua/25";
 const labelCls = "mb-1.5 block text-[13px] font-bold tracking-wide text-ink";
 
 function validate(f: Fields): Errors {
@@ -197,7 +197,7 @@ function DemoFormInner() {
                 {contacts.map(({ icon: Icon, label, value, href }) => {
                   const body = (
                     <>
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-aqua to-hover text-ink shadow-tile">
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-b from-[#10A37F] to-[#059669] text-white shadow-tile">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="min-w-0">
@@ -251,7 +251,7 @@ function DemoFormInner() {
                       Your enquiry has been emailed to {siteConfig.demoEmail}. Our team will
                       contact you to schedule the walkthrough. A copy of what you sent is below.
                     </p>
-                    <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-borderline bg-ice/80 p-5 font-sans text-sm leading-relaxed text-ink shadow-[inset_0_2px_8px_rgba(15,92,76,0.07)]">
+                    <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-borderline bg-ice/80 p-5 font-sans text-sm leading-relaxed text-ink shadow-[inset_0_2px_8px_rgba(0,89,84,0.07)]">
                       {summary}
                     </pre>
                     <div className="mt-6 flex flex-wrap gap-3">
@@ -366,7 +366,7 @@ function DemoFormInner() {
                             onClick={() => set("plan", p)}
                             className={`rounded-2xl px-3 py-3 font-display text-sm font-bold transition-all duration-300 ${
                               fields.plan === p
-                                ? "-translate-y-0.5 bg-gradient-to-b from-hover to-primary text-white shadow-glow"
+                                ? "-translate-y-0.5 bg-gradient-to-r from-[#059669] to-[#10A37F] text-white shadow-glow"
                                 : "border border-borderline bg-white/90 text-muted shadow-depth hover:-translate-y-0.5 hover:border-aqua hover:text-primary"
                             }`}
                           >
@@ -400,7 +400,7 @@ function DemoFormInner() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="btn-shine mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-hover to-primary px-8 py-4 font-display text-base font-bold text-white shadow-depth transition hover:-translate-y-0.5 hover:shadow-glow sm:w-auto"
+                      className="btn-shine mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#059669] to-[#10A37F] px-8 py-4 font-display text-base font-bold text-white shadow-depth transition hover:-translate-y-0.5 hover:from-[#005954] hover:to-[#059669] hover:shadow-glow sm:w-auto"
                     >
                       {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <CalendarCheck2 className="h-5 w-5" />}
                       {sending ? "Sending…" : "Book my demo"}

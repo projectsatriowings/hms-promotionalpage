@@ -109,7 +109,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               <span
                 className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl shadow-tile transition-all duration-300 ${
                   isOpen
-                    ? "rotate-45 bg-gradient-to-b from-hover to-primary text-white"
+                    ? "rotate-45 bg-gradient-to-r from-[#059669] to-[#10A37F] text-white"
                     : "bg-ice text-primary"
                 }`}
               >

@@ -288,12 +288,12 @@ export default function Screens() {
                   onClick={() => choose(f)}
                   className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                     active
-                      ? "bg-gradient-to-b from-aqua to-hover text-ink shadow-glow"
+                      ? "bg-gradient-to-r from-[#059669] to-[#10A37F] text-white shadow-glow"
                       : "border border-white/15 bg-white/[0.05] text-mint/85 backdrop-blur hover:-translate-y-0.5 hover:border-aqua/50 hover:text-white"
                   }`}
                 >
                   {f}
-                  <span className={`ml-2 rounded-full px-1.5 py-0.5 text-[11px] font-bold ${active ? "bg-ink/15 text-ink" : "bg-white/10 text-aqua"}`}>
+                  <span className={`ml-2 rounded-full px-1.5 py-0.5 text-[11px] font-bold ${active ? "bg-white/20 text-white" : "bg-white/10 text-aqua"}`}>
                     {count}
                   </span>
                 </button>
@@ -398,7 +398,7 @@ export default function Screens() {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous screen"
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/[0.07] text-mint backdrop-blur transition hover:-translate-x-0.5 hover:border-aqua/60 hover:bg-hover hover:text-white"
+              className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-primary text-white backdrop-blur transition hover:-translate-x-0.5 hover:border-aqua/60 hover:bg-hover"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -413,7 +413,7 @@ export default function Screens() {
               type="button"
               onClick={() => go(1)}
               aria-label="Next screen"
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-white/[0.07] text-mint backdrop-blur transition hover:translate-x-0.5 hover:border-aqua/60 hover:bg-hover hover:text-white"
+              className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-primary text-white backdrop-blur transition hover:translate-x-0.5 hover:border-aqua/60 hover:bg-hover"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

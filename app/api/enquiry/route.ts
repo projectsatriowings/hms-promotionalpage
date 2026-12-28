@@ -166,13 +166,13 @@ export async function POST(request: Request) {
   const valueHtml = (k: string, v: string): string => {
     const esc = escapeHtml(v).replaceAll("\n", "<br>");
     if (k === "Plan of Interest") {
-      return `<span style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#E4F6EE;border:1px solid #93C4B8;font-weight:bold;color:#0F5C4C;">${esc}</span>`;
+      return `<span style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#CDEEE2;border:1px solid #7FB5B2;font-weight:bold;color:#002E2B;">${esc}</span>`;
     }
     if (k === "Mobile Number") {
-      return `<a href="${escapeHtml(telHref)}" style="color:#16A36B;font-weight:bold;text-decoration:none;">${esc}</a>`;
+      return `<a href="${escapeHtml(telHref)}" style="color:#059669;font-weight:bold;text-decoration:none;">${esc}</a>`;
     }
     if (k === "Email Address") {
-      return `<a href="mailto:${escapeHtml(email)}" style="color:#16A36B;font-weight:bold;text-decoration:none;word-break:break-all;">${esc}</a>`;
+      return `<a href="mailto:${escapeHtml(email)}" style="color:#059669;font-weight:bold;text-decoration:none;word-break:break-all;">${esc}</a>`;
     }
     if (k === "Customer Name" || k === "Hospital / Clinic") {
       return `<span style="font-weight:bold;">${esc}</span>`;
@@ -184,8 +184,8 @@ export async function POST(request: Request) {
     .map(
       ([k, v], i) => `
                 <tr>
-                  <td class="lbl" style="padding:15px 24px 15px 36px;border-bottom:1px solid #93C4B8;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;font-weight:bold;letter-spacing:0.2px;color:#0F5C4C;vertical-align:top;width:40%;">${escapeHtml(k)}</td>
-                  <td class="val" style="padding:15px 36px 15px 8px;border-bottom:1px solid #93C4B8;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#072E26;vertical-align:top;${i === rows.length - 1 ? "white-space:nowrap;" : ""}">${valueHtml(k, v)}</td>
+                  <td class="lbl" style="padding:15px 24px 15px 36px;border-bottom:1px solid #7FB5B2;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;font-weight:bold;letter-spacing:0.2px;color:#005954;vertical-align:top;width:40%;">${escapeHtml(k)}</td>
+                  <td class="val" style="padding:15px 36px 15px 8px;border-bottom:1px solid #7FB5B2;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#002E2B;vertical-align:top;${i === rows.length - 1 ? "white-space:nowrap;" : ""}">${valueHtml(k, v)}</td>
                 </tr>`,
     )
     .join("");
@@ -206,20 +206,20 @@ export async function POST(request: Request) {
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background-color:#E4F6EE;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E4F6EE;background-image:linear-gradient(180deg,#E4F6EE 0%,#E2F0EC 55%,#FFFFFF 100%);">
+<body style="margin:0;padding:0;background-color:#E6F2F1;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#E6F2F1;background-image:linear-gradient(180deg,#E6F2F1 0%,#E6F2F1 55%,#FFFFFF 100%);">
     <tr>
       <td class="wrap" align="center" style="padding:36px 16px 40px;">
-        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#FFFFFF;border:1px solid #93C4B8;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(7,46,38,0.16);">
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#FFFFFF;border:1px solid #7FB5B2;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,46,43,0.16);">
           <tr>
-            <td class="head" style="background-color:#0B4539;background-image:linear-gradient(120deg,#072E26 0%,#0B4539 55%,#0F5C4C 100%);padding:26px 36px 20px;">
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:2.5px;color:#79D1A7;">NEW ENQUIRY</div>
+            <td class="head" style="background-color:#005954;background-image:linear-gradient(120deg,#002E2B 0%,#005954 55%,#00423E 100%);padding:26px 36px 20px;">
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:2.5px;color:#CDEEE2;">NEW ENQUIRY</div>
               <div class="title" style="font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:1.3;font-weight:bold;color:#FFFFFF;padding-top:6px;">Atriowings HMS — Demo Request</div>
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#E4F6EE;padding-top:6px;">Every department. One connected system.</div>
+              <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#E6F2F1;padding-top:6px;">Every department. One connected system.</div>
             </td>
           </tr>
           <tr>
-            <td style="height:5px;line-height:5px;font-size:0;background-color:#16A36B;background-image:linear-gradient(90deg,#0B4539 0%,#16A36B 35%,#79D1A7 50%,#16A36B 65%,#0F754C 100%);">&nbsp;</td>
+            <td style="height:5px;line-height:5px;font-size:0;background-color:#059669;background-image:linear-gradient(90deg,#005954 0%,#059669 35%,#10A37F 50%,#059669 65%,#00423E 100%);">&nbsp;</td>
           </tr>
           <tr>
             <td style="padding:16px 0 8px;">
@@ -228,10 +228,10 @@ export async function POST(request: Request) {
             </td>
           </tr>
           <tr>
-            <td class="foot" style="padding:18px 36px 26px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#0F5C4C;">Sent via the Atriowings HMS website enquiry form.<br>Reply to this email to reach the customer directly.</td>
+            <td class="foot" style="padding:18px 36px 26px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#005954;">Sent via the Atriowings HMS website enquiry form.<br>Reply to this email to reach the customer directly.</td>
           </tr>
         </table>
-        <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#0F5C4C;padding-top:16px;">Atriowings HMS &middot; Enterprise Hospital Management Software</div>
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#005954;padding-top:16px;">Atriowings HMS &middot; Enterprise Hospital Management Software</div>
       </td>
     </tr>
   </table>

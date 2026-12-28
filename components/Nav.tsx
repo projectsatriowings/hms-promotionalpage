@@ -63,8 +63,8 @@ export default function Nav() {
     <header
       className={`sticky top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-borderline/80 bg-white/85 shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_18px_40px_-22px_rgba(11,69,57,0.45)] backdrop-blur-xl backdrop-saturate-150"
-          : "border-b border-transparent bg-canvas/70 backdrop-blur-md"
+          ? "border-b border-borderline/80 bg-white/95 shadow-[0_1px_0_rgba(255,255,255,1)_inset,0_18px_40px_-22px_rgba(0,46,43,0.45)] backdrop-blur-xl backdrop-saturate-150"
+          : "border-b border-transparent bg-canvas/90 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-[76px] w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
@@ -80,7 +80,7 @@ export default function Nav() {
         {/* Desktop links, sitting in a shallow glass track. */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1 rounded-full border border-borderline/80 bg-white/70 p-1.5 shadow-[inset_0_1px_2px_rgba(15,92,76,0.08),inset_0_-1px_0_rgba(255,255,255,1)] backdrop-blur lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-borderline/80 bg-white/80 p-1.5 shadow-[inset_0_1px_2px_rgba(0,89,84,0.08),inset_0_-1px_0_rgba(255,255,255,1)] backdrop-blur lg:flex"
         >
           {LINKS.map((link) => {
             const active = isActive(link.href);
@@ -91,7 +91,7 @@ export default function Nav() {
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                   active
-                    ? "bg-[linear-gradient(180deg,#16A36B,#0F754C)] text-white shadow-[inset_0_1px_0_rgba(228,246,238,0.55),0_3px_0_rgba(11,69,57,0.5),0_12px_22px_-10px_rgba(15,92,76,0.75)]"
+                    ? "bg-[linear-gradient(180deg,#10A37F,#059669)] text-white shadow-[inset_0_1px_0_rgba(205,238,226,0.5),0_3px_0_rgba(0,66,62,0.55),0_12px_22px_-10px_rgba(0,89,84,0.65)]"
                     : "text-muted hover:bg-ice hover:text-primary"
                 }`}
               >
@@ -132,7 +132,7 @@ export default function Nav() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-0 h-[2.5px] origin-left bg-gradient-to-r from-hover via-primary to-aqua shadow-[0_0_12px_rgba(121,209,167,0.9)]"
+        className="absolute inset-x-0 bottom-0 h-[2.5px] origin-left bg-gradient-to-r from-[#005954] via-[#059669] to-[#10A37F] shadow-[0_0_12px_rgba(16,163,127,0.6)]"
       />
 
       {/* Mobile menu */}
@@ -162,7 +162,7 @@ export default function Nav() {
                       aria-current={active ? "page" : undefined}
                       className={`flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-base font-semibold transition-colors ${
                         active
-                          ? "bg-ice text-primary shadow-[inset_0_0_0_1px_#93C4B8]"
+                          ? "bg-ice text-primary shadow-[inset_0_0_0_1px_#7FB5B2]"
                           : "text-ink hover:bg-ice hover:text-primary"
                       }`}
                     >

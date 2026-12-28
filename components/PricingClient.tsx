@@ -38,7 +38,7 @@ function Cell({ value, highlight }: { value: boolean | string; highlight?: boole
     return (
       <span
         className={`mx-auto grid h-7 w-7 place-items-center rounded-full shadow-tile ${
-          highlight ? "bg-gradient-to-b from-aqua to-hover text-ink" : "bg-ice text-primary"
+          highlight ? "bg-gradient-to-b from-[#10A37F] to-[#059669] text-white" : "bg-ice text-primary"
         }`}
         aria-label="Included"
       >
@@ -84,7 +84,7 @@ export default function PricingClient() {
               visible immediately under the compact heading. */}
           <Reveal className="mt-5 flex flex-col items-center">
             <div
-              className="relative flex w-full max-w-md rounded-full border border-borderline bg-white/85 p-2 shadow-[inset_0_2px_10px_rgba(15,92,76,0.14),0_18px_36px_-16px_rgba(11,69,57,0.35)] backdrop-blur sm:max-w-lg"
+              className="relative flex w-full max-w-md rounded-full border border-borderline bg-white/95 p-2 shadow-[inset_0_2px_10px_rgba(0,89,84,0.14),0_18px_36px_-16px_rgba(0,46,43,0.3)] backdrop-blur sm:max-w-lg"
               role="radiogroup"
               aria-label="Billing period"
             >
@@ -103,7 +103,7 @@ export default function PricingClient() {
                     <motion.span
                       layoutId="billing-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-gradient-to-b from-hover via-primary to-primary shadow-glow"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#059669] to-[#10A37F] shadow-glow"
                     />
                   )}
                   <span className="relative flex items-center justify-center gap-2">
@@ -112,7 +112,7 @@ export default function PricingClient() {
                       <span
                         className={`rounded-full px-2.5 py-1 text-[11px] font-bold normal-case tracking-normal ${
                           billing === "yearly"
-                            ? "bg-gradient-to-b from-mint to-aqua text-ink"
+                            ? "bg-white/20 text-white"
                             : "bg-ice text-primary"
                         }`}
                       >
@@ -217,8 +217,8 @@ export default function PricingClient() {
                       href={`/?plan=${encodeURIComponent(plan.name)}#demo`}
                       className={`btn-shine relative mt-9 inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 font-display text-sm font-bold transition hover:-translate-y-0.5 ${
                         popular
-                          ? "bg-gradient-to-b from-mint to-aqua text-ink shadow-glow"
-                          : "bg-gradient-to-b from-hover to-primary text-white shadow-depth hover:shadow-glow"
+                          ? "bg-gradient-to-r from-[#059669] to-[#10A37F] text-white shadow-glow hover:from-[#005954] hover:to-[#059669]"
+                          : "bg-gradient-to-r from-[#059669] to-[#10A37F] text-white shadow-depth hover:from-[#005954] hover:to-[#059669] hover:shadow-glow"
                       }`}
                     >
                       {plan.cta || "Request Demo"} <ArrowRight className="h-4 w-4" />
@@ -269,7 +269,7 @@ export default function PricingClient() {
                       >
                         <th scope="row" className="px-6 py-4 text-sm font-semibold text-ink">{row.feature}</th>
                         <td className="px-4 py-4 text-center"><Cell value={row.standard} /></td>
-                        <td className="bg-ice/80 px-4 py-4 text-center shadow-[inset_1px_0_0_rgba(121,209,167,0.35),inset_-1px_0_0_rgba(121,209,167,0.35)]">
+                        <td className="bg-ice/80 px-4 py-4 text-center shadow-[inset_1px_0_0_rgba(127,181,178,0.35),inset_-1px_0_0_rgba(127,181,178,0.35)]">
                           <Cell value={row.pro} highlight />
                         </td>
                         <td className="px-4 py-4 text-center"><Cell value={row.premium} /></td>
@@ -283,7 +283,7 @@ export default function PricingClient() {
                             href={`/?plan=${encodeURIComponent(p.name)}#demo`}
                             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 font-display text-[13px] font-bold transition hover:-translate-y-0.5 ${
                               p.popular
-                                ? "bg-gradient-to-b from-hover to-primary text-white shadow-glow"
+                                ? "bg-gradient-to-r from-[#059669] to-[#10A37F] text-white shadow-glow hover:from-[#005954] hover:to-[#059669]"
                                 : "border border-borderline bg-white text-primary shadow-depth hover:border-aqua"
                             }`}
                           >
@@ -336,7 +336,7 @@ export default function PricingClient() {
               <div className="mt-9 flex flex-wrap justify-center gap-3.5">
                 <Link
                   href="/#demo"
-                  className="btn-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-mint to-aqua px-8 py-4 font-display text-sm font-bold text-ink shadow-glow transition hover:-translate-y-0.5"
+                  className="btn-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#059669] to-[#10A37F] px-8 py-4 font-display text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-[#005954] hover:to-[#059669]"
                 >
                   Book a demo <ArrowRight className="h-4 w-4" />
                 </Link>

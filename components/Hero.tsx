@@ -140,7 +140,7 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="mesh relative overflow-hidden pb-8 pt-4 sm:pt-6 lg:pb-10 lg:pt-6">
+    <section className="mesh relative overflow-hidden bg-canvas pb-8 pt-4 sm:pt-6 lg:pb-10 lg:pt-6">
       {/* Atmosphere: aqua glow behind the building, pulse rings, fine clinical grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 right-0 h-[34rem] w-[46rem] rounded-full bg-aqua/25 blur-3xl" />
@@ -152,7 +152,7 @@ export default function Hero() {
           className="absolute inset-x-0 bottom-0 h-56 opacity-[0.35]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(15,92,76,.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,92,76,.12) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(0,89,84,.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,89,84,.12) 1px, transparent 1px)',
             backgroundSize: '56px 56px',
             maskImage: 'linear-gradient(to top, black, transparent)',
             WebkitMaskImage: 'linear-gradient(to top, black, transparent)',
@@ -192,7 +192,7 @@ export default function Hero() {
               <p className="min-w-0 font-display text-base font-bold tracking-tight text-primary sm:text-xl">
                 Every department. <span className="text-gradient">One connected system.</span>
               </p>
-              <EcgLine className="h-6 min-w-0 flex-1 text-aqua drop-shadow-[0_0_10px_rgba(121,209,167,.8)]" />
+              <EcgLine className="h-6 min-w-0 flex-1 text-aqua drop-shadow-[0_0_10px_rgba(127,181,178,.7)]" />
             </div>
 
             <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
@@ -204,7 +204,7 @@ export default function Hero() {
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <a
                 href="#demo"
-                className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-hover to-primary px-6 py-3 font-display text-sm font-bold text-white shadow-glow transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 sm:w-auto sm:text-base"
+                className="btn-shine group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#059669] to-[#10A37F] px-6 py-3 font-display text-sm font-bold text-white shadow-glow transition-transform duration-300 hover:-translate-y-0.5 hover:from-[#005954] hover:to-[#059669] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 sm:w-auto sm:text-base"
               >
                 Book a Demo
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
@@ -222,7 +222,7 @@ export default function Hero() {
               {trustChips.map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-borderline bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-muted shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_4px_12px_-6px_rgba(15,92,76,.35)] backdrop-blur sm:px-3 sm:text-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-borderline bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-muted shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_4px_12px_-6px_rgba(0,89,84,.3)] backdrop-blur sm:px-3 sm:text-xs"
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
                   {label}
@@ -240,7 +240,7 @@ export default function Hero() {
           >
             {/* Glowing ECG running behind the building */}
             <div aria-hidden className="pointer-events-none absolute -inset-x-6 top-1/2 z-0 -translate-y-1/2 sm:-inset-x-12">
-              <EcgLine className="h-28 w-full text-aqua opacity-70 drop-shadow-[0_0_14px_rgba(121,209,167,.9)] sm:h-36" />
+              <EcgLine className="h-28 w-full text-aqua opacity-70 drop-shadow-[0_0_14px_rgba(127,181,178,.8)] sm:h-36" />
             </div>
             <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 z-0 h-[72%] w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-aqua/35 blur-3xl" />
 
@@ -271,7 +271,7 @@ export default function Hero() {
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background:
-                          'linear-gradient(112deg, transparent 38%, rgba(255,255,255,.38) 47%, rgba(228,246,238,.14) 53%, transparent 62%)',
+                          'linear-gradient(112deg, transparent 38%, rgba(255,255,255,.38) 47%, rgba(205,238,226,.14) 53%, transparent 62%)',
                       }}
                     />
                     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink/25 to-transparent" />
