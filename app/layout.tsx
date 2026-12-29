@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "Enterprise HMS — Hospital Management Software",
   description:
     "Atriowings HMS is hospital management software for clinics and hospitals. It is used for patient registration, appointments, OPD, IPD, laboratory, radiology, pharmacy, billing, HR and reports. Patients also get a portal to view their reports and bills.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/favicon-32x32.png?v=2", type: "image/png", sizes: "32x32" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title: "Enterprise HMS — Hospital Management Software",
     description:
@@ -27,6 +34,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

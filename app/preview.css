@@ -1951,14 +1951,17 @@ footer{background:#005954;color:#9ce0db;padding-top:68px}
 }
 
 /* ===== Enterprise HMS logo (nav + footer) ===== */
-.logo{gap:11px}
-.ent-mark{flex:none;display:grid;place-items:center}
+.logo{gap:10px}
+.ent-mark{flex:none;display:flex;align-items:center;justify-content:center}
 .ent-mark svg{width:46px;height:46px;display:block;filter:drop-shadow(0 8px 16px rgba(0,61,57,.28))}
+.ent-mark-img{height:34px;width:auto;display:block;object-fit:contain}
 .ent-word{display:flex;flex-direction:column;line-height:1.08}
 .ent-main{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:21px;font-weight:800;letter-spacing:-.025em;color:#005954;white-space:nowrap}
 .ent-hms{color:#338b85}
 .ent-sub{margin-top:3px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#338b85;white-space:nowrap}
 .foot .logo-foot{gap:12px}
+.foot .logo-foot .ent-mark{background:#fff;border-radius:10px;padding:4px 7px;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.foot .logo-foot .ent-mark-img{height:36px;width:auto}
 .foot .logo-foot .ent-mark svg{width:52px;height:52px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.30))}
 .foot .logo-foot .ent-mark rect{fill:#005954;stroke:rgba(156,224,219,.55);stroke-width:1.4}
 .foot .logo-foot .ent-main{font-size:24px;color:#fff}
@@ -1966,6 +1969,8 @@ footer{background:#005954;color:#9ce0db;padding-top:68px}
 .foot .logo-foot .ent-sub{color:#9ce0db;font-size:12.5px}
 @media(max-width:430px){
  .ent-mark svg{width:40px;height:40px}
+ .ent-mark-img{height:28px}
+ .foot .logo-foot .ent-mark-img{height:30px}
  .ent-main{font-size:18px}
  .ent-sub{font-size:10.5px}
 }

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
@@ -184,6 +186,31 @@ export async function POST(request: Request) {
     )
     .join("");
 
+  const logoPath = path.join(process.cwd(), "public", "logo-icon.png");
+  const hasLogo = fs.existsSync(logoPath);
+  const logoAttachments = hasLogo
+    ? [
+        {
+          filename: "logo-icon.png",
+          path: logoPath,
+          cid: "atriowings-logo",
+          contentDisposition: "inline" as const,
+        },
+      ]
+    : [];
+
+  const headerLogoHtml = hasLogo
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+                <tr>
+                  <td style="background-color:#FFFFFF;border-radius:10px;padding:5px 8px;vertical-align:middle;">
+                    <img src="cid:atriowings-logo" alt="Atriowings HMS" width="49" height="28" style="display:block;border:0;outline:none;width:49px;height:28px;" />
+                  </td>
+                  <td style="padding-left:12px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;letter-spacing:0.2px;color:#FFFFFF;">Atriowings HMS</td>
+                </tr>
+              </table>
+              `
+    : "";
+
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -207,7 +234,7 @@ export async function POST(request: Request) {
         <table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:640px;background-color:#FFFFFF;border:1px solid #9ce0db;border-radius:18px;overflow:hidden;box-shadow:0 18px 45px rgba(0,89,84,0.16);">
           <tr>
             <td class="head" style="background-color:#005954;background-image:linear-gradient(120deg,#005954 0%,#005954 55%,#338b85 100%);padding:26px 36px 20px;">
-              <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:2.5px;color:#5dc1b9;">NEW ENQUIRY</div>
+              ${headerLogoHtml}<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.4;font-weight:bold;letter-spacing:2.5px;color:#5dc1b9;">NEW ENQUIRY</div>
               <div class="title" style="font-family:Arial,Helvetica,sans-serif;font-size:23px;line-height:1.3;font-weight:bold;color:#FFFFFF;padding-top:6px;">Atriowings HMS — Demo Request</div>
               <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#d5ffff;padding-top:6px;">Hospital Management Software for Clinics and Hospitals</div>
             </td>
@@ -239,6 +266,7 @@ export async function POST(request: Request) {
       subject: `Demo request — Atriowings HMS (${plan})`,
       text,
       html,
+      attachments: logoAttachments,
     });
   } catch (err) {
     // Debug aid in the server terminal only — never logs the password.
